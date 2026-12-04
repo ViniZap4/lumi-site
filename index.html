@@ -1,50 +1,68 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lumi — Local-first note-taking</title>
-    <meta name="description" content="A local-first, markdown-based note-taking system with real-time collaboration. Portable vaults, Yjs CRDT sync, and TUI, web, and Apple clients." />
+    <title>lumi — notas em markdown, no seu disco, ao vivo</title>
+    <meta name="description" content="lumi é um sistema de notas local-first em markdown. Livros portáteis, colaboração ao vivo por CRDT num servidor seu, apps para web, Mac e terminal com o mesmo teclado vim." />
+    <meta name="theme-color" content="#1a1b26" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#d5d6db" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Lumi — Local-first note-taking" />
-    <meta property="og:description" content="A local-first, markdown-based note-taking system with real-time collaboration. Portable vaults, Yjs CRDT sync, and TUI, web, and Apple clients." />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="lumi" />
+    <meta property="og:title" content="lumi — notas em markdown, no seu disco, ao vivo" />
+    <meta property="og:description" content="Notas local-first em markdown, colaboração ao vivo num servidor seu, e o mesmo teclado na web, no Mac e no terminal." />
     <meta property="og:url" content="https://lumi-note.vercel.app/" />
-    <meta property="og:site_name" content="Lumi" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Lumi — Local-first note-taking" />
-    <meta name="twitter:description" content="A local-first, markdown-based note-taking system with real-time collaboration. Portable vaults, Yjs CRDT sync, and TUI, web, and Apple clients." />
-
+    <meta property="og:image" content="https://lumi-note.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="lumi: uma nota em markdown com o cursor de uma colaboradora e o ponto de sincronização." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="lumi — notas em markdown, no seu disco, ao vivo" />
+    <meta name="twitter:description" content="Notas local-first em markdown, colaboração ao vivo num servidor seu, e o mesmo teclado na web, no Mac e no terminal." />
+    <meta name="twitter:image" content="https://lumi-note.vercel.app/og.png" />
     <link rel="canonical" href="https://lumi-note.vercel.app/" />
 
-    <!-- Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Lumi",
-      "description": "A local-first, markdown-based note-taking system with real-time collaboration across TUI, web, and Apple clients.",
+      "name": "lumi",
+      "description": "Sistema de notas local-first em markdown, com livros portáteis, colaboração ao vivo por CRDT num servidor próprio e clientes para web, macOS e terminal.",
       "url": "https://lumi-note.vercel.app",
-      "applicationCategory": "Productivity",
-      "operatingSystem": "Linux, macOS, Windows, iOS, iPadOS, visionOS",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "sourceOrganization": {
-        "@type": "Organization",
-        "name": "Lumi",
-        "url": "https://github.com/ViniZap4/lumi"
-      }
+      "inLanguage": "pt-BR",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "macOS 14+, Linux, Windows, Web",
+      "softwareVersion": "0.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "downloadUrl": "https://github.com/ViniZap4/lumi/releases/latest",
+      "codeRepository": "https://github.com/ViniZap4/lumi",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
     }
+    </script>
+
+    <!-- First paint with the visitor's saved theme (lib/themes.ts writes
+         these vars); without them CSS follows the system. -->
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem('lumi-site-theme-vars') || 'null');
+        var m = JSON.parse(localStorage.getItem('lumi-site-theme-settings') || 'null');
+        if (s && !(m && m.mode === 'auto')) {
+          var r = document.documentElement;
+          for (var k in s.vars) r.style.setProperty(k, s.vars[k]);
+          r.dataset.theme = s.theme;
+        }
+      } catch (e) {}
     </script>
   </head>
   <body>
     <div id="app"></div>
+    <noscript>
+      <p style="padding:24px;font-family:system-ui">lumi: notas local-first em markdown. Veja o código e as versões em <a href="https://github.com/ViniZap4/lumi">github.com/ViniZap4/lumi</a>.</p>
+    </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

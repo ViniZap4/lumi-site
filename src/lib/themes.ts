@@ -1,4 +1,6 @@
-// Theme definitions matching web-client exactly.
+// Theme catalogue, copied from lumi-web src/lib/themes.ts (= tui-client
+// theme/builtin.go = LumiTheme.swift). Same 12 themes, same colours;
+// only the display names are the site's. Keep in sync by hand.
 
 export type ThemeMode = 'dark' | 'light' | 'auto';
 
@@ -28,19 +30,10 @@ export interface ThemeSettings {
   lightName: string;
 }
 
-export const themeOrder: string[] = [
-  'tokyo-night',
-  'tokyo-day',
-  'catppuccin-mocha',
-  'catppuccin-latte',
-  'dracula',
-  'lgbt-dark',
-  'lgbt-light',
-  'trans-dark',
-  'trans-light',
-  'transfem',
-  'transmasc',
-  'obsidian',
+/** The picker groups themes like the apps: classics, then identity. */
+export const themeGroups: { label: string; names: string[] }[] = [
+  { label: 'clássicos', names: ['tokyo-night', 'tokyo-day', 'catppuccin-mocha', 'catppuccin-latte', 'dracula', 'obsidian'] },
+  { label: 'identidade', names: ['lgbt-dark', 'lgbt-light', 'trans-dark', 'trans-light', 'transfem', 'transmasc'] },
 ];
 
 export const themes: Record<string, Theme> = {
@@ -66,14 +59,14 @@ export const themes: Record<string, Theme> = {
   'tokyo-day': {
     name: 'Tokyo Day',
     isDark: false,
-    primary: '#2e7de9',
+    primary: '#2266cc',
     secondary: '#9854f1',
     accent: '#007197',
     muted: '#8990b3',
     background: '#d5d6db',
     selectedBg: '#c4c8da',
     overlayBg: '#e9e9ec',
-    text: '#3760bf',
+    text: '#2f56ad',
     textDim: '#8990b3',
     border: '#a8aecb',
     separator: '#c4c8da',
@@ -140,7 +133,7 @@ export const themes: Record<string, Theme> = {
     logoColors: ['#bd93f9', '#ff79c6', '#8be9fd', '#bd93f9', '#ff79c6', '#8be9fd'],
   },
   'lgbt-dark': {
-    name: 'LGBT Dark',
+    name: 'LGBT escuro',
     isDark: true,
     primary: '#ff6b6b',
     secondary: '#ffd93d',
@@ -159,9 +152,9 @@ export const themes: Record<string, Theme> = {
     logoColors: ['#ff6b6b', '#ff8e53', '#ffd93d', '#6bcb77', '#4ecdc4', '#9b59b6'],
   },
   'lgbt-light': {
-    name: 'LGBT Light',
+    name: 'LGBT claro',
     isDark: false,
-    primary: '#e63946',
+    primary: '#c1121f',
     secondary: '#f4a261',
     accent: '#2a9d8f',
     muted: '#8d99ae',
@@ -178,7 +171,7 @@ export const themes: Record<string, Theme> = {
     logoColors: ['#e63946', '#e76f51', '#f4a261', '#2a9d8f', '#264653', '#6a4c93'],
   },
   'trans-dark': {
-    name: 'Trans Dark',
+    name: 'Trans escuro',
     isDark: true,
     primary: '#5bcefa',
     secondary: '#f5a9b8',
@@ -197,9 +190,9 @@ export const themes: Record<string, Theme> = {
     logoColors: ['#5bcefa', '#f5a9b8', '#ffffff', '#f5a9b8', '#5bcefa', '#ffffff'],
   },
   'trans-light': {
-    name: 'Trans Light',
+    name: 'Trans claro',
     isDark: false,
-    primary: '#5bcefa',
+    primary: '#0a6f99',
     secondary: '#f5a9b8',
     accent: '#333333',
     muted: '#8d99ae',
@@ -274,17 +267,13 @@ export const themes: Record<string, Theme> = {
   },
 };
 
-export const darkThemeOrder = themeOrder.filter(n => themes[n].isDark);
-export const lightThemeOrder = themeOrder.filter(n => !themes[n].isDark);
-
-const STORAGE_KEY = 'lumi-site-theme';
 const SETTINGS_KEY = 'lumi-site-theme-settings';
+/** Resolved CSS variables, read by the inline script in index.html so
+ *  the first paint already has the visitor's theme (no flash). */
+const VARS_KEY = 'lumi-site-theme-vars';
 
-export function applyTheme(name: string): void {
-  const t = themes[name];
-  if (!t) return;
-  const root = document.documentElement;
-  const props = {
+export function themeVars(t: Theme): Record<string, string> {
+  const v: Record<string, string> = {
     '--color-primary': t.primary,
     '--color-secondary': t.secondary,
     '--color-accent': t.accent,
@@ -300,49 +289,61 @@ export function applyTheme(name: string): void {
     '--color-warning': t.warning,
     '--color-info': t.info,
   };
-  for (const [k, v] of Object.entries(props)) {
-    root.style.setProperty(k, v);
+  t.logoColors.forEach((c, i) => (v[`--color-logo-${i}`] = c));
+  return v;
+}
+
+export function applyTheme(name: string): void {
+  const t = themes[name];
+  if (!t) return;
+  const root = document.documentElement;
+  const vars = themeVars(t);
+  for (const [k, val] of Object.entries(vars)) root.style.setProperty(k, val);
+  root.dataset.theme = t.isDark ? 'dark' : 'light';
+  root.style.colorScheme = t.isDark ? 'dark' : 'light';
+  try {
+    localStorage.setItem(VARS_KEY, JSON.stringify({ theme: root.dataset.theme, vars }));
+  } catch {
+    /* private mode: the theme still applies for this visit */
   }
-  for (let i = 0; i < 6; i++) {
-    root.style.setProperty(`--color-logo-${i}`, t.logoColors[i]);
+}
+
+export function systemIsDark(): boolean {
+  try {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  } catch {
+    return true;
   }
 }
 
 export function resolveTheme(mode: ThemeMode, darkName: string, lightName: string): string {
   if (mode === 'dark') return darkName;
   if (mode === 'light') return lightName;
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  return prefersDark ? darkName : lightName;
+  return systemIsDark() ? darkName : lightName;
 }
 
 export function loadThemeSettings(): ThemeSettings {
-  const saved = localStorage.getItem(SETTINGS_KEY);
-  if (saved) {
-    try {
-      const s = JSON.parse(saved);
-      if (s.mode && s.darkName && s.lightName) return s;
-    } catch {}
+  try {
+    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? 'null');
+    if (s && s.mode && themes[s.darkName] && themes[s.lightName]) return s;
+  } catch {
+    /* fall through to the default */
   }
-  // Migrate from old single-key format
-  const oldTheme = localStorage.getItem(STORAGE_KEY);
-  if (oldTheme && themes[oldTheme]) {
-    const isDark = themes[oldTheme].isDark;
-    return {
-      mode: isDark ? 'dark' : 'light',
-      darkName: isDark ? oldTheme : darkThemeOrder[0],
-      lightName: isDark ? lightThemeOrder[0] : oldTheme,
-    };
-  }
-  return { mode: 'dark', darkName: 'tokyo-night', lightName: 'tokyo-day' };
+  // Default, like the apps: follow the system.
+  return { mode: 'auto', darkName: 'tokyo-night', lightName: 'tokyo-day' };
 }
 
 export function saveThemeSettings(mode: ThemeMode, darkName: string, lightName: string): void {
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify({ mode, darkName, lightName }));
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ mode, darkName, lightName }));
+  } catch {
+    /* not persisted */
+  }
 }
 
 export function watchSystemTheme(callback: (isDark: boolean) => void): () => void {
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  const handler = (e) => callback(e.matches);
+  const handler = (e: MediaQueryListEvent) => callback(e.matches);
   mq.addEventListener('change', handler);
   return () => mq.removeEventListener('change', handler);
 }

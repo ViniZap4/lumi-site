@@ -1,52 +1,192 @@
-@import "tailwindcss";
+@import "./styles/tokens.css";
 
-@theme {
-  --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
-  --color-primary: #7aa2f7;
-  --color-secondary: #bb9af7;
-  --color-accent: #7dcfff;
-  --color-muted: #565f89;
-  --color-background: #1a1b26;
-  --color-selected-bg: #292e42;
-  --color-overlay-bg: #16161e;
-  --color-text: #c0caf5;
-  --color-text-dim: #565f89;
-  --color-border: #3b4261;
-  --color-separator: #292e42;
-  --color-error: #f7768e;
-  --color-warning: #e0af68;
-  --color-info: #7dcfff;
-  --color-logo-0: #7aa2f7;
-  --color-logo-1: #7dcfff;
-  --color-logo-2: #bb9af7;
-  --color-logo-3: #7aa2f7;
-  --color-logo-4: #7dcfff;
-  --color-logo-5: #bb9af7;
+/* ── reset (a small preflight; the site has no CSS framework) ───────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+html { line-height: 1.5; tab-size: 4; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+ol, ul, menu { list-style: none; }
+img, svg, video, canvas { display: block; vertical-align: middle; }
+img, video { max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; background: transparent; border-radius: 0; }
+button { cursor: pointer; }
+a { color: inherit; }
+table { border-collapse: collapse; }
+[hidden]:where(:not([hidden='until-found'])) { display: none !important; }
+
+/* First paint before JS: follow the system like the apps ("Seguir o
+   sistema"). The inline script in index.html and lib/themes.ts then set
+   the exact theme inline on <html>, which wins over these. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --color-primary: #2266cc;
+    --color-secondary: #9854f1;
+    --color-accent: #007197;
+    --color-muted: #8990b3;
+    --color-background: #d5d6db;
+    --color-selected-bg: #c4c8da;
+    --color-overlay-bg: #e9e9ec;
+    --color-text: #2f56ad;
+    --color-text-dim: #8990b3;
+    --color-border: #a8aecb;
+    --color-separator: #c4c8da;
+    --color-error: #f52a65;
+    --color-warning: #8c6c3e;
+    --color-info: #007197;
+  }
 }
 
+/* ── base ─────────────────────────────────────────────────────────── */
 html {
-  scroll-behavior: smooth;
+  background: var(--color-background);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 72px;
 }
-
 body {
-  font-family: var(--font-mono);
-  background: var(--color-overlay-bg);
-  color: var(--color-text);
+  background: var(--color-background);
+  color: var(--ink-1);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+:root[data-theme='light'] { --ink-3: color-mix(in oklch, var(--color-text) 70%, var(--color-background)); }
+::selection { background: color-mix(in oklch, var(--color-primary) 32%, transparent); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+a { color: var(--accent-ink); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+code, pre, kbd, samp { font-family: var(--font-mono); }
+img, svg { max-width: 100%; }
+
+.skip {
+  position: absolute; left: 8px; top: -60px; z-index: 100;
+  padding: 8px 12px; border-radius: var(--radius); background: var(--surface-2); color: var(--ink-1);
+}
+.skip:focus { top: 8px; }
+
+kbd, .kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; padding: 0 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--hairline); border-bottom-color: var(--hairline-strong);
+  background: linear-gradient(to bottom, var(--surface-2), var(--surface-1));
+  box-shadow: 0 1px 0 rgb(var(--shadow-rgb) / calc(var(--shadow-a) * 0.35)), var(--edge-light);
+  color: var(--ink-1);
+  font-size: 11.5px; font-weight: 500; line-height: 1; white-space: nowrap;
+  vertical-align: 0.08em;
 }
 
-a {
-  color: var(--color-primary);
-  text-decoration: none;
-  transition: color 0.2s;
+/* Buttons: one solid primary per view (DESIGN-LANGUAGE §2.3). */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 16px;
+  border-radius: var(--radius); border: 1px solid var(--hairline-strong);
+  color: var(--ink-1); font-size: 14.5px; font-weight: 560; white-space: nowrap;
+  background: transparent;
+  transition: background var(--dur-tap) var(--ease), border-color var(--dur-fade) var(--ease), transform var(--spring-snappy-ms) var(--spring-snappy);
+  cursor: pointer;
+}
+.btn:hover { background: var(--tint-hover); text-decoration: none; transform: translateY(-1px); }
+.btn:active { transform: scale(0.96); transition-duration: var(--dur-tap); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--color-background); }
+.btn.primary:hover { background: color-mix(in oklch, var(--accent) 88%, var(--ink-1)); }
+
+.eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3);
 }
 
-a:hover {
-  color: var(--color-accent);
+/* ── prose for the docs (calm palette, DESIGN-LANGUAGE §2.5) ───────── */
+.prose {
+  font-size: 16.5px; line-height: 1.65; color: var(--ink-1);
+  max-width: 72ch; overflow-wrap: break-word;
 }
+.prose > :first-child { margin-top: 0; }
+.prose p, .prose ul, .prose ol, .prose table, .prose pre, .prose figure, .prose blockquote, .prose .callout, .prose .tablewrap { margin: 0.95em 0; }
+.prose h1 { font-size: 2em; font-weight: 680; line-height: 1.15; letter-spacing: var(--tracking-tight); margin: 0 0 0.4em; text-wrap: balance; }
+.prose .lede { font-size: 1.12em; color: var(--ink-2); margin-top: 0; }
+.prose h2 { font-size: 1.4em; font-weight: 620; line-height: 1.25; letter-spacing: -0.015em; margin: 2em 0 0.5em; padding-top: 0.2em; text-wrap: balance; }
+.prose h3 { font-size: 1.12em; font-weight: 600; margin: 1.6em 0 0.4em; }
+.prose h2 + p, .prose h3 + p { margin-top: 0.3em; }
+.prose strong { font-weight: 650; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { margin: 0.28em 0; }
+.prose li::marker { color: var(--ink-3); }
+.prose a { color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
+.prose a:hover { text-decoration-color: currentColor; }
+.prose hr { border: 0; height: 1px; background: var(--hairline-strong); margin: 2.4em 0; }
+.prose :not(pre) > code {
+  font-size: 0.86em; padding: 0.1em 0.35em; border-radius: 5px;
+  background: var(--surface-2); color: var(--ink-1); overflow-wrap: anywhere;
+}
+.prose pre {
+  font-size: 13.5px; line-height: 1.6; padding: 14px 16px; border-radius: var(--radius);
+  background: var(--surface-sunk); border: 1px solid var(--hairline-soft); overflow-x: auto; color: var(--ink-1);
+  tab-size: 2;
+}
+.prose pre .c { color: var(--ink-3); }
+.prose blockquote { border-left: 2px solid var(--ink-4); padding-left: 1em; font-style: italic; color: var(--ink-2); }
+.tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.prose th { text-align: left; font-weight: 600; background: var(--surface-1); }
+.prose th, .prose td { padding: 7px 10px; border-bottom: 1px solid var(--hairline-soft); vertical-align: top; }
+.prose td:first-child { white-space: nowrap; }
+.prose td.wrap { white-space: normal; }
 
-::selection {
-  background: var(--color-primary);
-  color: var(--color-overlay-bg);
+.callout {
+  --c: var(--color-info);
+  padding: 12px 16px; border-radius: var(--radius);
+  border: 1px solid color-mix(in oklch, var(--c) 26%, transparent);
+  border-left: 3px solid var(--c);
+  background: color-mix(in oklch, var(--c) 5%, transparent);
+}
+.callout > :first-child { margin-top: 0; }
+.callout > :last-child { margin-bottom: 0; }
+.callout .t { font-weight: 650; color: color-mix(in oklch, var(--c) 70%, var(--ink-1)); display: block; margin-bottom: 2px; }
+.callout.tip { --c: var(--ok); }
+.callout.warning { --c: var(--color-warning); }
+.callout.soon { --c: var(--color-secondary); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px;
+  border-radius: var(--radius-pill); border: 1px solid var(--hairline);
+  font-size: 12px; font-weight: 560; color: var(--ink-2); white-space: nowrap;
+}
+.pill.soon { border-color: color-mix(in oklch, var(--color-secondary) 55%, transparent); color: color-mix(in oklch, var(--color-secondary) 75%, var(--ink-1)); }
+
+/* Diagrams: themed through tokens, so every theme and mode applies. */
+.dg { display: block; width: 100%; height: auto; margin: 0 auto; font-family: var(--font-sans); }
+.dg text { fill: var(--ink-1); font-size: 13px; }
+.dg .sub { fill: var(--ink-3); font-size: 11px; }
+.dg .mono { font-family: var(--font-mono); font-size: 11.5px; }
+.dg .box { fill: var(--surface-1); stroke: var(--hairline-strong); stroke-width: 1; }
+.dg .box.hi { fill: color-mix(in oklch, var(--color-primary) 10%, var(--color-background)); stroke: var(--accent-line); }
+.dg .box.alt { fill: color-mix(in oklch, var(--color-secondary) 9%, var(--color-background)); stroke: color-mix(in oklch, var(--color-secondary) 45%, transparent); }
+.dg .box.warn { fill: color-mix(in oklch, var(--color-warning) 10%, var(--color-background)); stroke: color-mix(in oklch, var(--color-warning) 50%, transparent); }
+.dg .box.ok { fill: color-mix(in oklch, var(--ok) 10%, var(--color-background)); stroke: color-mix(in oklch, var(--ok) 50%, transparent); }
+.dg .box.dash { fill: none; stroke-dasharray: 4 4; stroke: var(--hairline-strong); }
+.dg .ln { fill: none; stroke: var(--ink-3); stroke-width: 1.4; }
+.dg .ln.acc { stroke: var(--accent); }
+.dg .ln.dash { stroke-dasharray: 4 4; }
+.dg .ah { fill: var(--ink-3); }
+.dg .ah.acc { fill: var(--accent); }
+.dg .lbl { fill: var(--ink-2); font-size: 11px; }
+.dg .acc-t { fill: var(--accent-ink); }
+.dg .dot { fill: var(--accent); }
+
+figure.fig { margin: 1.6em 0; min-width: 0; }
+figure.fig .frame {
+  padding: 18px 14px; border-radius: 14px; border: 1px solid var(--hairline-soft);
+  background: color-mix(in oklch, var(--surface-sunk) 60%, var(--color-background));
+}
+figure.fig figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+  html { scroll-behavior: auto; }
 }
