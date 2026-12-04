@@ -16,7 +16,7 @@
 <ul>
   <li>Sprints se chamam <code>AAAA-S&lt;semana ISO&gt;</code> e duram o <code>cadence</code> (padrão <code>2w</code>). As colunas vêm do <code>workflow</code>, ou <code>A fazer | Fazendo | Revisão | Feito</code>.</li>
   <li>Num quadro de projeto, cada cartão é uma issue; mover o cartão muda o status da issue.</li>
-  <li>Velocidade: a média do que foi entregue nas últimas 3 sprints fechadas. Saúde: no prazo, em risco ou atrasado.</li>
+  <li>Velocidade: a média do que foi entregue nas últimas 3 sprints fechadas. Saúde: no ritmo, em risco ou atrasado.</li>
 </ul>
 
 <h2>A visão de projeto</h2>

@@ -23,7 +23,7 @@
     <div class="ms" style:left="{(5 / W) * 100}%"><i></i><span>v1</span></div>
     <div class="now" style:left="{(1.1 / W) * 100}%"></div>
   </div>
-  <div class="foot">velocidade média: últimas 3 sprints · saúde: <b>no prazo</b></div>
+  <div class="foot">velocidade média: últimas 3 sprints · saúde: <b>no ritmo</b></div>
 </div>
 
 <style>
