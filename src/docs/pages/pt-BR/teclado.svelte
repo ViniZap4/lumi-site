@@ -1,7 +1,7 @@
 <script lang="ts">
-  import KeyTable from '../KeyTable.svelte';
-  import Figure from '../../diagrams/Figure.svelte';
-  import KeymapMap from '../../diagrams/KeymapMap.svelte';
+  import KeyTable from '../../KeyTable.svelte';
+  import Figure from '../../../diagrams/Figure.svelte';
+  import KeymapMap from '../../../diagrams/KeymapMap.svelte';
 </script>
 
 <h1 id="doc-title" tabindex="-1">Teclado</h1>

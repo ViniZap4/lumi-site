@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Figure from '../../diagrams/Figure.svelte';
-  import SyncFlow from '../../diagrams/SyncFlow.svelte';
-  import OfflineFlow from '../../diagrams/OfflineFlow.svelte';
+  import Figure from '../../../diagrams/Figure.svelte';
+  import SyncFlow from '../../../diagrams/SyncFlow.svelte';
+  import OfflineFlow from '../../../diagrams/OfflineFlow.svelte';
 </script>
 
 <h1 id="doc-title" tabindex="-1">Colaboração e offline</h1>

@@ -1,24 +1,32 @@
 <script lang="ts">
   // December 2026 (starts on a Tuesday). Items come from date tokens in
   // notes, cards and canvases (SPEC-DATES); this is a static picture.
+  // Month and weekday names come from Intl in the apps' UI language;
+  // the items are note content, in the site's language.
+  import { i18n } from '../i18n/i18n.svelte.ts';
+  const C = i18n.m.demo.cal; // the page re-mounts on a language change
+  const U = i18n.m.ui;
   const items: Record<number, { t: string; k?: 'over' | 'rem' | 'rep' }[]> = {
-    1: [{ t: 'Retro', k: 'rep' }],
-    3: [{ t: 'Revisar docs', k: 'over' }],
+    1: [{ t: C.retro, k: 'rep' }],
+    3: [{ t: C.reviewDocs, k: 'over' }],
     8: [{ t: 'Sprint S50' }],
-    10: [{ t: 'Anúncio' }, { t: '09:00 lembrar', k: 'rem' }],
-    12: [{ t: 'Vídeo da demo' }],
-    15: [{ t: 'Retro', k: 'rep' }],
-    18: [{ t: 'Marco v1' }],
-    29: [{ t: 'Retro', k: 'rep' }],
+    10: [{ t: C.announce }, { t: C.remind, k: 'rem' }],
+    12: [{ t: C.video }],
+    15: [{ t: C.retro, k: 'rep' }],
+    18: [{ t: C.milestone }],
+    29: [{ t: C.retro, k: 'rep' }],
   };
   const today = 4;
   const cells = [null, ...Array.from({ length: 31 }, (_, i) => i + 1)];
   while (cells.length % 7) cells.push(null);
-  const dow = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+  // 2026-11-30 is a Monday: seven days from there name the columns.
+  const wd = new Intl.DateTimeFormat(U.calLocale, { weekday: 'short', timeZone: 'UTC' });
+  const dow = Array.from({ length: 7 }, (_, i) => wd.format(new Date(Date.UTC(2026, 10, 30 + i))).replace(/\.$/, '').toLowerCase());
+  const month = new Intl.DateTimeFormat(U.calLocale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 11, 4)));
 </script>
 
-<div class="cal" role="img" aria-label="Calendário de dezembro de 2026 com prazos, uma retro que se repete a cada duas semanas e um lembrete">
-  <div class="hd"><b>dezembro de 2026</b><span><kbd>m</kbd> mês · <kbd>w</kbd> semana · <kbd>t</kbd> hoje</span></div>
+<div class="cal" role="img" aria-label={i18n.m.landing.views.calendarAlt}>
+  <div class="hd"><b>{month}</b><span><kbd>m</kbd> {U.calKeys.month} · <kbd>w</kbd> {U.calKeys.week} · <kbd>t</kbd> {U.calKeys.today}</span></div>
   <div class="grid">
     {#each dow as d (d)}<div class="dow">{d}</div>{/each}
     {#each cells as c, i (i)}

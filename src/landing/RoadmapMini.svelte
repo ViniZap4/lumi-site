@@ -1,18 +1,21 @@
 <script lang="ts">
   import { inview } from '../lib/motion.ts';
+  import { i18n } from '../i18n/i18n.svelte.ts';
+  const E = i18n.m.demo.epics; // the page re-mounts on a language change
+  const U = i18n.m.ui;
   // The project sheet's Roadmap tab (SPEC-PROJECTS §4): sprints as bands,
   // epics as bars, milestones as diamonds. Bars grow in once on view.
   const sprints = [['S49', 0, 2], ['S50', 2, 4], ['S51', 4, 6]] as const;
   const epics = [
-    ['Editor offline', 0, 3, 'p'],
-    ['Docs novas', 1.5, 4.5, 's'],
-    ['Publicação', 3, 6, 'a'],
+    [E[0], 0, 3, 'p'],
+    [E[1], 1.5, 4.5, 's'],
+    [E[2], 3, 6, 'a'],
   ] as const;
   const W = 6;
 </script>
 
-<div class="rm" use:inview={{ threshold: 0.5 }} role="img" aria-label="Roadmap com três sprints, três épicos e o marco v1 no meio da sprint S51">
-  <div class="tabs"><span>Projeto</span><span>Backlog</span><span>Sprint</span><b>Roadmap</b><span>Issues</span><span>Relatórios</span></div>
+<div class="rm" use:inview={{ threshold: 0.5 }} role="img" aria-label={i18n.m.landing.views.roadmapAlt}>
+  <div class="tabs">{#each U.projectTabs as t, i (i)}{#if i === 3}<b>{t}</b>{:else}<span>{t}</span>{/if}{/each}</div>
   <div class="area">
     {#each sprints as [n, a, b] (n)}
       <div class="band" style:left="{(a / W) * 100}%" style:width="{((b - a) / W) * 100}%"><span>{n}</span></div>
@@ -23,7 +26,7 @@
     <div class="ms" style:left="{(5 / W) * 100}%"><i></i><span>v1</span></div>
     <div class="now" style:left="{(1.1 / W) * 100}%"></div>
   </div>
-  <div class="foot">velocidade média: últimas 3 sprints · saúde: <b>no ritmo</b></div>
+  <div class="foot">{U.roadmapFoot} <b>{U.onTrack}</b></div>
 </div>
 
 <style>

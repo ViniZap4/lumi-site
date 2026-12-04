@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Figure from '../../diagrams/Figure.svelte';
-  import AiFlow from '../../diagrams/AiFlow.svelte';
+  import Figure from '../../../diagrams/Figure.svelte';
+  import AiFlow from '../../../diagrams/AiFlow.svelte';
 </script>
 
 <h1 id="doc-title" tabindex="-1">IA que pede antes</h1>

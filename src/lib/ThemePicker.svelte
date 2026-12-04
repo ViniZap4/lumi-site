@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { i18n } from '../i18n/i18n.svelte.ts';
   import { themes, themeGroups, applyTheme, resolveTheme, saveThemeSettings, type ThemeMode } from './themes.ts';
 
   let {
@@ -12,11 +13,12 @@
   let panel: HTMLDivElement | undefined = $state();
   const current = $derived(themes[resolveTheme(mode, darkName, lightName)] ?? themes['tokyo-night']);
 
-  const modes: { id: ThemeMode; label: string }[] = [
-    { id: 'auto', label: 'Sistema' },
-    { id: 'dark', label: 'Escuro' },
-    { id: 'light', label: 'Claro' },
-  ];
+  const t9 = $derived(i18n.m.theme);
+  const modes = $derived<{ id: ThemeMode; label: string }[]>([
+    { id: 'auto', label: t9.auto },
+    { id: 'dark', label: t9.dark },
+    { id: 'light', label: t9.light },
+  ]);
 
   function persist() {
     applyTheme(resolveTheme(mode, darkName, lightName));
@@ -66,21 +68,21 @@
 <svelte:window onkeydown={onKey} onclick={onDocClick} />
 
 <div class="tp">
-  <button bind:this={btn} class="trigger" onclick={toggle} aria-expanded={open} aria-haspopup="true" aria-label="Tema: {current.name}">
+  <button bind:this={btn} class="trigger" onclick={toggle} aria-expanded={open} aria-haspopup="true" aria-label={t9.current(current.name)}>
     <span class="sw" style:background={current.primary}></span>
     <span class="nm">{current.name}</span>
     <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
   </button>
   {#if open}
-    <div class="panel" bind:this={panel} role="group" aria-label="Tema">
-      <div class="modes" role="radiogroup" aria-label="Modo">
+    <div class="panel" bind:this={panel} role="group" aria-label={t9.label}>
+      <div class="modes" role="radiogroup" aria-label={t9.mode}>
         {#each modes as m (m.id)}
           <button role="radio" aria-checked={mode === m.id} onclick={() => setMode(m.id)}>{m.label}</button>
         {/each}
       </div>
-      {#each themeGroups as g (g.label)}
-        <div class="glabel">{g.label}</div>
-        <div role="radiogroup" aria-label={g.label}>
+      {#each themeGroups as g (g.id)}
+        <div class="glabel">{t9[g.id]}</div>
+        <div role="radiogroup" aria-label={t9[g.id]}>
           {#each g.names as name (name)}
             {@const t = themes[name]}
             <button class="row" role="radio" aria-checked={selected(name)} onclick={() => pick(name)}>
@@ -90,7 +92,7 @@
                 <span style:background={t.secondary}></span>
               </span>
               <span>{t.name}</span>
-              <span class="kind">{t.isDark ? 'escuro' : 'claro'}</span>
+              <span class="kind">{(t.isDark ? t9.dark : t9.light).toLowerCase()}</span>
             </button>
           {/each}
         </div>

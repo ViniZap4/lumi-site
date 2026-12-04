@@ -1,20 +1,24 @@
 <script lang="ts">
   import { inview } from '../lib/motion.ts';
+  import { i18n } from '../i18n/i18n.svelte.ts';
+
+  const C = i18n.m.demo.canvas; // the page re-mounts on a language change
+  const V = i18n.m.landing.views;
 
   // A JSON Canvas you can drag (pointer) or nudge (focus + arrows, 20-unit
   // grid like the app). Edges follow; on first view the nodes pop in a
   // ripple and the edges draw from their source.
   type N = { id: string; x: number; y: number; w: number; h: number; text: string; sub?: string; kind: 'text' | 'file' | 'group' };
   let nodes: N[] = $state([
-    { id: 'n1', x: 20, y: 30, w: 150, h: 64, text: 'Ideia', sub: 'publicar as docs', kind: 'text' },
-    { id: 'n2', x: 230, y: 20, w: 170, h: 76, text: 'Lançamento.md', sub: '#Objetivos', kind: 'file' },
-    { id: 'n3', x: 90, y: 150, w: 160, h: 64, text: 'Roteiro da demo', sub: '📅 2026-12-10', kind: 'text' },
-    { id: 'n4', x: 300, y: 160, w: 130, h: 56, text: 'Retro', sub: 'reuniões/', kind: 'file' },
+    { id: 'n1', x: 20, y: 30, w: 150, h: 64, text: C.idea, sub: C.ideaSub, kind: 'text' },
+    { id: 'n2', x: 230, y: 20, w: 170, h: 76, text: C.launchFile, sub: C.launchSub, kind: 'file' },
+    { id: 'n3', x: 90, y: 150, w: 160, h: 64, text: C.script, sub: '📅 2026-12-10', kind: 'text' },
+    { id: 'n4', x: 300, y: 160, w: 130, h: 56, text: C.retro, sub: C.retroSub, kind: 'file' },
   ]);
   const edges = [
-    { from: 'n1', to: 'n2', label: 'detalha' },
+    { from: 'n1', to: 'n2', label: C.details },
     { from: 'n1', to: 'n3', label: '' },
-    { from: 'n2', to: 'n4', label: 'depois' },
+    { from: 'n2', to: 'n4', label: C.then },
   ];
   let svg: SVGSVGElement | undefined = $state();
   let drag: { id: string; dx: number; dy: number } | null = null;
@@ -73,7 +77,7 @@
 </script>
 
 <div class="cv" use:inview={{ threshold: 0.5 }}>
-  <svg bind:this={svg} viewBox="0 0 440 240" class="dg" role="group" aria-label="Canvas de demonstração: arraste os nós ou foque e use as setas" onpointermove={moveP} onpointerup={up} onpointercancel={up}>
+  <svg bind:this={svg} viewBox="0 0 440 240" class="dg" role="group" aria-label={V.canvasLabel} onpointermove={moveP} onpointerup={up} onpointercancel={up}>
     <defs>
       <pattern id="cv-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.8" class="gd" /></pattern>
     </defs>
@@ -95,7 +99,7 @@
         transform="translate({n.x},{n.y})"
         tabindex="0"
         role="button"
-        aria-label="{n.text}, nó {n.kind === 'file' ? 'de arquivo' : 'de texto'}"
+        aria-label={V.canvasNode(n.text, n.kind === 'file')}
         onpointerdown={(e) => down(e, n)}
         onkeydown={(e) => key(e, n)}
       >
@@ -108,7 +112,7 @@
     {/each}
   </svg>
 </div>
-<p class="hint">Arraste um nó, ou foque e use as setas. No disco: um <code>.canvas</code> em JSON Canvas 1.0.</p>
+<p class="hint">{@html V.canvasHint}</p>
 
 <style>
   .cv { border-radius: 14px; background: var(--surface-sunk); padding: 8px; touch-action: none; }
@@ -126,7 +130,7 @@
   .cv:global([data-seen]) .edge .ln { stroke-dashoffset: 0; }
   .cv:global([data-seen]) .edge .ah, .cv:global([data-seen]) .edge text { opacity: 1; }
   .hint { margin-top: 10px; font-size: 12.5px; color: var(--ink-3); }
-  .hint code { font-size: 11.5px; padding: 1px 4px; border-radius: 4px; background: var(--surface-2); color: var(--ink-2); }
+  .hint :global(code) { font-size: 11.5px; padding: 1px 4px; border-radius: 4px; background: var(--surface-2); color: var(--ink-2); }
   @media (prefers-reduced-motion: reduce) {
     .pop { transform: none; opacity: 1; }
     .edge .ln { stroke-dasharray: none; stroke-dashoffset: 0; }

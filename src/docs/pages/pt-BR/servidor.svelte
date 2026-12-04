@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Figure from '../../diagrams/Figure.svelte';
-  import Deploy from '../../diagrams/Deploy.svelte';
+  import Figure from '../../../diagrams/Figure.svelte';
+  import Deploy from '../../../diagrams/Deploy.svelte';
 </script>
 
 <h1 id="doc-title" tabindex="-1">Hospedar o servidor</h1>

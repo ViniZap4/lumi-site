@@ -2,6 +2,7 @@
   // The sync glyph (DESIGN-LANGUAGE §8.5): no text while all is well,
   // breathes only while bytes are in flight, one ring on a remote
   // change, one exhale when the local replica is saved.
+  import { i18n } from '../i18n/i18n.svelte.ts';
   let {
     status = 'ok',
     pending = 0,
@@ -29,12 +30,13 @@
   $effect(() => {
     if (exhale) play(dotEl, [{ transform: 'scale(1)' }, { transform: 'scale(0.85)' }, { transform: 'scale(1)' }], 690, 'ease-in-out');
   });
+  const U = $derived(i18n.m.ui);
   const label = $derived(
-    status === 'offline' ? (pending ? `offline · pendente ${pending}` : 'offline') : pending ? `pendente ${pending}` : '',
+    status === 'offline' ? (pending ? `${U.offline} · ${U.pending(pending)}` : U.offline) : pending ? U.pending(pending) : '',
   );
 </script>
 
-<span class="sg" data-status={status} data-pending={pending > 0 || undefined} role="status" aria-label={label || (status === 'syncing' ? 'sincronizando' : 'sincronizado')}>
+<span class="sg" data-status={status} data-pending={pending > 0 || undefined} role="status" aria-label={label || (status === 'syncing' ? U.syncing : U.synced)}>
   <span class="wrap">
     <span class="ring" bind:this={ringEl}></span>
     <span class="dot" bind:this={dotEl}></span>

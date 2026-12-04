@@ -2,11 +2,15 @@
   import { tick } from 'svelte';
   import SyncGlyph from './SyncGlyph.svelte';
   import { Timeline } from '../lib/motion.ts';
+  import { i18n } from '../i18n/i18n.svelte.ts';
+
+  const D = i18n.m.demo; // the page re-mounts on a language change
+  const O = D.offline;
 
   // Two people on one note. Go offline, keep writing (pendente N), Ana
   // writes too; reconnect and both sides merge through the CRDT.
   type Line = { by: 'voce' | 'ana'; text: string; fresh?: boolean };
-  const base: Line[] = [{ by: 'ana', text: 'Pauta da sexta' }];
+  const base: Line[] = [{ by: 'ana', text: O.agenda }];
   let mine: Line[] = $state([...base]);
   let hers: Line[] = $state([...base]);
   let online = $state(true);
@@ -19,8 +23,8 @@
   let n = 0;
   let anaQueued: Line[] = [];
   const tl = new Timeline();
-  const mineIdeas = ['fechar a lista de mudanças', 'revisar as docs', 'testar o modo offline', 'gravar a demo'];
-  const herIdeas = ['marcar a retro', 'escrever o anúncio', 'publicar o livro'];
+  const mineIdeas = O.mine;
+  const herIdeas = O.hers;
 
   function clearFresh() {
     tl.at(700, () => {
@@ -90,21 +94,21 @@
 
 <div class="od">
   <div class="devs">
-    {#each [{ who: 'Você', lines: mine, st: status, p: pending, r: ringMine, ex: exhale }, { who: 'Ana', lines: hers, st: herStatus, p: 0, r: ringHers, ex: 0 }] as d (d.who)}
-      <div class="dev" class:off={d.who === 'Você' && !online}>
+    {#each [{ who: D.you, me: true, lines: mine, st: status, p: pending, r: ringMine, ex: exhale }, { who: D.ana, me: false, lines: hers, st: herStatus, p: 0, r: ringHers, ex: 0 }] as d (d.who)}
+      <div class="dev" class:off={d.me && !online}>
         <div class="top"><b>{d.who}</b><SyncGlyph status={d.st} pending={d.p} ring={d.r} exhale={d.ex} /></div>
         <ul aria-live="polite">
           {#each d.lines as l, i (i)}
-            <li class:fresh={l.fresh} class:first={i === 0}><span class="who" data-by={l.by}>{l.by === 'ana' ? 'A' : 'V'}</span>{l.text}</li>
+            <li class:fresh={l.fresh} class:first={i === 0}><span class="who" data-by={l.by}>{l.by === 'ana' ? 'A' : O.youInitial}</span>{l.text}</li>
           {/each}
         </ul>
       </div>
     {/each}
   </div>
   <div class="ctl">
-    <button class="btn" onclick={write}>Escrever uma linha</button>
-    <button class="btn" onclick={toggle} aria-pressed={!online}>{online ? 'Ficar offline' : 'Reconectar'}</button>
-    <button class="btn ghost" onclick={reset}>Recomeçar</button>
+    <button class="btn" onclick={write}>{O.write}</button>
+    <button class="btn" onclick={toggle} aria-pressed={!online}>{online ? O.goOffline : O.reconnect}</button>
+    <button class="btn ghost" onclick={reset}>{O.reset}</button>
   </div>
 </div>
 

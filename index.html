@@ -12,6 +12,8 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="es_LA" />
     <meta property="og:site_name" content="lumi" />
     <meta property="og:title" content="lumi — notas em markdown, no seu disco, ao vivo" />
     <meta property="og:description" content="Notas local-first em markdown, colaboração ao vivo num servidor seu, e o mesmo teclado na web, no Mac e no terminal." />
@@ -25,8 +27,12 @@
     <meta name="twitter:description" content="Notas local-first em markdown, colaboração ao vivo num servidor seu, e o mesmo teclado na web, no Mac e no terminal." />
     <meta name="twitter:image" content="https://lumi-note.vercel.app/og.png" />
     <link rel="canonical" href="https://lumi-note.vercel.app/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://lumi-note.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://lumi-note.vercel.app/en" />
+    <link rel="alternate" hreflang="es" href="https://lumi-note.vercel.app/es" />
+    <link rel="alternate" hreflang="x-default" href="https://lumi-note.vercel.app/" />
 
-    <script type="application/ld+json">
+    <script type="application/ld+json" id="ld">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
@@ -37,7 +43,7 @@
       "applicationCategory": "ProductivityApplication",
       "operatingSystem": "macOS 14+, Linux, Windows, Web",
       "softwareVersion": "0.1.0",
-      "license": "https://opensource.org/licenses/MIT",
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
       "downloadUrl": "https://github.com/ViniZap4/lumi/releases/latest",
       "codeRepository": "https://github.com/ViniZap4/lumi",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
@@ -61,7 +67,7 @@
   <body>
     <div id="app"></div>
     <noscript>
-      <p style="padding:24px;font-family:system-ui">lumi: notas local-first em markdown. Veja o código e as versões em <a href="https://github.com/ViniZap4/lumi">github.com/ViniZap4/lumi</a>.</p>
+      <p id="noscript" style="padding:24px;font-family:system-ui">lumi: notas local-first em markdown. Veja o código e as versões em <a href="https://github.com/ViniZap4/lumi">github.com/ViniZap4/lumi</a>.</p>
     </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>

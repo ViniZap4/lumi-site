@@ -1,5 +1,9 @@
 <script lang="ts">
   import { Timeline, inview } from '../lib/motion.ts';
+  import { i18n } from '../i18n/i18n.svelte.ts';
+  const D = i18n.m.demo; // the page re-mounts on a language change
+  const T = D.tree;
+  const U = i18n.m.ui;
   // The calm TUI (DESIGN-LANGUAGE §11): every state draws at once; the
   // only beats are one timer per event. On view, Ana's edit lands: the
   // accent gutter mark shows for 700 ms and "● Ana" appears in the
@@ -17,38 +21,38 @@
   }
 </script>
 
-<div class="term" use:inview={{ enter, leave: () => tl.clear(), threshold: 0.5 }} role="img" aria-label="O lumi no terminal: colunas do explorador à esquerda, a nota desenhada à direita e a linha de status com o modo, o caminho e a legenda das teclas">
+<div class="term" use:inview={{ enter, leave: () => tl.clear(), threshold: 0.5 }} role="img" aria-label={i18n.m.landing.clients.tuiAlt}>
   <div class="bar"><span></span><span></span><span></span><em>~ — lumi</em></div>
   <div class="scr">
     <div class="cols">
       <div class="c c1">
-        <div class="h">Equipe</div>
-        <div>▸ Diário</div>
-        <div>▸ Projetos</div>
-        <div class="on">▸ reuniões</div>
-        <div>▸ Modelos</div>
-        <div class="dim">  ideias</div>
-        <div class="dim">  leituras</div>
+        <div class="h">{D.book}</div>
+        <div>▸ {T.diary}</div>
+        <div>▸ {D.projects}</div>
+        <div class="on">▸ {D.meetings}</div>
+        <div>▸ {T.templates}</div>
+        <div class="dim">  {T.ideas}</div>
+        <div class="dim">  {T.reading}</div>
       </div>
       <div class="c c2">
-        <div class="h">reuniões</div>
-        <div class="sel">▎Lançamento da v1</div>
-        <div>  Retro de novembro</div>
+        <div class="h">{D.meetings}</div>
+        <div class="sel">▎{D.noteTitle}</div>
+        <div>  {T.retro}</div>
       </div>
       <div class="c c3">
-        <div class="t1">Lançamento da v1</div>
+        <div class="t1">{D.noteTitle}</div>
         <div class="rule">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div>
-        <div>Notas da reunião de terça.</div>
-        <div class:gm={mark}>  <span class="mk">•</span> Fechar a lista de mudanças{ana ? ' — revisar' : ''}</div>
-        <div>  <span class="acc">[x]</span> <span class="dim">Escrever o anúncio</span></div>
-        <div>  <span class="mk">[ ]</span> Gravar o vídeo da demo <span class="dim">⏳ 12/12</span></div>
+        <div>{D.introShort}</div>
+        <div class:gm={mark}>  <span class="mk">•</span> {D.taskDone}{ana ? D.anaTypes[0] : ''}</div>
+        <div>  <span class="acc">[x]</span> <span class="dim">{D.taskOpen}</span></div>
+        <div>  <span class="mk">[ ]</span> {D.taskVideo} <span class="dim">⏳ 12/12</span></div>
       </div>
     </div>
     <div class="status">
-      <span class="pill">NORMAL</span>
-      <span class="path">Equipe / reuniões / Lançamento da v1</span>
-      {#if ana}<span class="peer">● Ana</span>{/if}
-      <span class="leg"><b>j/k</b> mover · <b>l</b> abrir · <b>Space</b> comandos · <b>?</b> ajuda</span>
+      <span class="pill">{U.normal}</span>
+      <span class="path">{D.book} / {D.meetings} / {D.noteTitle}</span>
+      {#if ana}<span class="peer">● {D.ana}</span>{/if}
+      <span class="leg"><b>j/k</b> {U.tuiLegend.move} · <b>l</b> {U.tuiLegend.open} · <b>Space</b> {U.tuiLegend.commands} · <b>?</b> {U.tuiLegend.help}</span>
     </div>
   </div>
 </div>

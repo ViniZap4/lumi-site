@@ -1,5 +1,139 @@
 {
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/docs/getting-started",
+      "destination": "/docs/instalar",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|es)/docs/getting-started",
+      "destination": "/:lang/docs/instalar",
+      "permanent": true
+    },
+    {
+      "source": "/docs/user-guide",
+      "destination": "/docs/explorador",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|es)/docs/user-guide",
+      "destination": "/:lang/docs/explorador",
+      "permanent": true
+    },
+    {
+      "source": "/docs/configuration",
+      "destination": "/docs/configuracao",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|es)/docs/configuration",
+      "destination": "/:lang/docs/configuracao",
+      "permanent": true
+    },
+    {
+      "source": "/docs/note-format",
+      "destination": "/docs/markdown",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|es)/docs/note-format",
+      "destination": "/:lang/docs/markdown",
+      "permanent": true
+    },
+    {
+      "source": "/docs/faq",
+      "destination": "/docs/instalar",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|es)/docs/faq",
+      "destination": "/:lang/docs/instalar",
+      "permanent": true
+    },
+    {
+      "source": "/docs/architecture",
+      "destination": "/docs/arquitetura",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|es)/docs/architecture",
+      "destination": "/:lang/docs/arquitetura",
+      "permanent": true
+    },
+    {
+      "source": "/docs/project-structure",
+      "destination": "/docs/contribuir",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|es)/docs/project-structure",
+      "destination": "/:lang/docs/contribuir",
+      "permanent": true
+    },
+    {
+      "source": "/docs/docker-environment",
+      "destination": "/docs/servidor",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|es)/docs/docker-environment",
+      "destination": "/:lang/docs/servidor",
+      "permanent": true
+    },
+    {
+      "source": "/docs/api-reference",
+      "destination": "/docs/api",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|es)/docs/api-reference",
+      "destination": "/:lang/docs/api",
+      "permanent": true
+    },
+    {
+      "source": "/docs/development-setup",
+      "destination": "/docs/contribuir",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|es)/docs/development-setup",
+      "destination": "/:lang/docs/contribuir",
+      "permanent": true
+    },
+    {
+      "source": "/docs/git-submodules",
+      "destination": "/docs/contribuir",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|es)/docs/git-submodules",
+      "destination": "/:lang/docs/contribuir",
+      "permanent": true
+    },
+    {
+      "source": "/docs/coding-standards",
+      "destination": "/docs/contribuir",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|es)/docs/coding-standards",
+      "destination": "/:lang/docs/contribuir",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/en/:path*",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/es/:path*",
+      "destination": "/es/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

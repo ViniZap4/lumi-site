@@ -2,6 +2,10 @@
   import { tick } from 'svelte';
   import SyncGlyph from './SyncGlyph.svelte';
   import { Spring, Timeline, inview } from '../lib/motion.ts';
+  import { i18n } from '../i18n/i18n.svelte.ts';
+
+  const D = i18n.m.demo; // the page re-mounts on a language change
+  const U = i18n.m.ui;
 
   // A scripted collaborator (Ana) edits the note once when it scrolls into
   // view: her caret glides (glide spring), her words arrive with the
@@ -21,7 +25,7 @@
   let ring = $state(0);
   let exhale = $state(0);
   let status: 'ok' | 'syncing' = $state('ok');
-  let mode: 'NORMAL' | 'INSERIR' = $state('NORMAL');
+  let insert = $state(false);
   let played = $state(false);
   let lastRing = 0;
 
@@ -77,7 +81,7 @@
       glideTo('a1');
       showTag();
     });
-    [' — revisar', ' com a', ' equipe'].forEach((chunk, i) => {
+    D.anaTypes.forEach((chunk, i) => {
       tl.at(2100 + i * 260, async () => {
         inserted += chunk;
         flash = true;
@@ -111,7 +115,7 @@
 
   let typing = 0;
   function onInput() {
-    mode = 'INSERIR';
+    insert = true;
     status = 'syncing';
     clearTimeout(typing);
     typing = window.setTimeout(() => {
@@ -127,39 +131,39 @@
 
 <div class="win" use:inview={{ enter: play, threshold: 0.5 }}>
   <div class="page" bind:this={page}>
-    <h3>Lançamento da v1</h3>
-    <p>Notas da reunião de terça. Cada pessoa tem o mesmo arquivo <code>.md</code> no próprio disco.<span bind:this={anchors.a0}></span></p>
+    <h3>{D.noteTitle}</h3>
+    <p>{@html D.intro}<span bind:this={anchors.a0}></span></p>
     <ul>
-      <li>Fechar a lista de mudanças<span class="ins" class:flash>{inserted}</span><span bind:this={anchors.a1}></span></li>
+      <li>{D.taskDone}<span class="ins" class:flash>{inserted}</span><span bind:this={anchors.a1}></span></li>
       <li class="task" class:done={checked}>
-        <span class="box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6 9.6 3.6" /></svg></span><span bind:this={anchors.a2}></span>Escrever o anúncio
+        <span class="box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6 9.6 3.6" /></svg></span><span bind:this={anchors.a2}></span>{D.taskOpen}
       </li>
-      <li>Gravar o vídeo da demo</li>
+      <li>{D.taskVideo}</li>
     </ul>
     <div
       class="mine"
       contenteditable="true"
       role="textbox"
       tabindex="0"
-      aria-label="Escreva aqui: é uma demonstração, nada é enviado"
-      data-ph="Escreva aqui. Você também está na nota."
+      aria-label={D.typeHereLabel}
+      data-ph={D.typeHere}
       oninput={onInput}
-      onfocus={() => (mode = 'INSERIR')}
-      onblur={() => (mode = 'NORMAL')}
+      onfocus={() => (insert = true)}
+      onblur={() => (insert = false)}
       onkeydown={onKey}
     ></div>
     <div class="caret" class:on={ana} bind:this={caret} aria-hidden="true">
-      <span class="tag" class:show={tag}>Ana</span>
+      <span class="tag" class:show={tag}>{D.ana}</span>
     </div>
   </div>
   <div class="margin">
-    <span class="pill" data-mode={mode}>{mode}</span>
-    <span class="crumbs">Equipe <i>/</i> reuniões <i>/</i> <b>Lançamento da v1</b></span>
-    <span class="view">ler · <b>ao vivo</b> · fonte</span>
-    {#if ana}<span class="peer" title="Ana está na nota">A</span>{/if}
+    <span class="pill" data-insert={insert || undefined}>{insert ? U.insert : U.normal}</span>
+    <span class="crumbs">{D.book} <i>/</i> {D.meetings} <i>/</i> <b>{D.noteTitle}</b></span>
+    <span class="view">{U.views[0]} · <b>{U.views[1]}</b> · {U.views[2]}</span>
+    {#if ana}<span class="peer" title={U.annaHere}>A</span>{/if}
     <SyncGlyph {status} {ring} {exhale} />
   </div>
-  <button class="replay" onclick={replay} aria-label="Ver a Ana editar de novo" hidden={!played}>↻ de novo</button>
+  <button class="replay" onclick={replay} aria-label={D.replayLabel} hidden={!played}>{D.replay}</button>
 </div>
 
 <style>
@@ -181,7 +185,7 @@
   }
   h3 { font-size: 1.45em; font-weight: 680; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.5em; padding-bottom: 0.35em; border-bottom: 1px solid var(--hairline-soft); }
   p { margin: 0.6em 0; }
-  code { font-size: 0.86em; padding: 0.08em 0.32em; border-radius: 5px; background: var(--surface-2); }
+  p :global(code) { font-size: 0.86em; padding: 0.08em 0.32em; border-radius: 5px; background: var(--surface-2); }
   ul { padding-left: 1.3em; list-style: disc; }
   li { margin: 0.25em 0; }
   li::marker { color: var(--ink-3); }
@@ -228,7 +232,7 @@
     padding: 1px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 650; letter-spacing: 0.04em;
     color: var(--color-background); background: var(--mode-normal); transition: background 320ms var(--ease);
   }
-  .pill[data-mode='INSERIR'] { background: var(--mode-insert); }
+  .pill[data-insert] { background: var(--mode-insert); }
   .crumbs { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .crumbs i { font-style: normal; color: var(--ink-4); margin: 0 2px; }
   .crumbs b, .view b { font-weight: 560; color: var(--ink-2); }

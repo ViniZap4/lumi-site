@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Figure from '../../diagrams/Figure.svelte';
-  import Architecture from '../../diagrams/Architecture.svelte';
-  import SyncFlow from '../../diagrams/SyncFlow.svelte';
-  import OfflineFlow from '../../diagrams/OfflineFlow.svelte';
-  import BooksModel from '../../diagrams/BooksModel.svelte';
-  import KeymapMap from '../../diagrams/KeymapMap.svelte';
+  import Figure from '../../../diagrams/Figure.svelte';
+  import Architecture from '../../../diagrams/Architecture.svelte';
+  import SyncFlow from '../../../diagrams/SyncFlow.svelte';
+  import OfflineFlow from '../../../diagrams/OfflineFlow.svelte';
+  import BooksModel from '../../../diagrams/BooksModel.svelte';
+  import KeymapMap from '../../../diagrams/KeymapMap.svelte';
 </script>
 
 <h1 id="doc-title" tabindex="-1">Arquitetura</h1>

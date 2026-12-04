@@ -1,5 +1,10 @@
 <script lang="ts">
   import { Spring } from '../lib/motion.ts';
+  import { i18n } from '../i18n/i18n.svelte.ts';
+
+  const D = i18n.m.demo; // the page re-mounts on a language change
+  const U = i18n.m.ui;
+  const T = D.tree;
 
   // A mini floating explorer you drive with the real keys: j/k move the
   // lamp (glide spring, stretched by speed), l/Enter go in, h goes up,
@@ -8,12 +13,12 @@
 
   type Node = { name: string; kids?: Node[]; text?: string };
   const tree: Node[] = [
-    { name: 'Diário', kids: [{ name: '2026-12-03', text: 'Revisei o roteiro da demo. Amanhã: gravar.' }, { name: '2026-12-04', text: '- [ ] gravar o vídeo ⏳ 2026-12-04' }] },
-    { name: 'Projetos', kids: [{ name: 'Lançamento', text: 'lumi: project · key: LAN · status: ativo' }, { name: 'Quadro', text: 'kanban-plugin: board — A fazer · Fazendo · Feito' }, { name: 'Mapa.canvas', text: '{ "nodes": [ … ], "edges": [ … ] }' }] },
-    { name: 'reuniões', kids: [{ name: 'Lançamento da v1', text: 'Notas da reunião de terça. Cada pessoa tem o mesmo arquivo .md no próprio disco.' }, { name: 'Retro de novembro', text: 'O que foi bem: o modo offline. A melhorar: a ajuda.' }] },
-    { name: 'Modelos', kids: [{ name: 'Diário', text: '# {{date:dddd, D [de] MMMM}}' }, { name: 'Reunião', text: '## Pauta\n- {{cursor}}' }] },
-    { name: 'ideias', text: 'Um livro é só uma pasta. Abra no editor que quiser.' },
-    { name: 'leituras', text: '- [x] Local-first software\n- [ ] Designing Data-Intensive Applications' },
+    { name: T.diary, kids: [{ name: '2026-12-03', text: T.diary1 }, { name: '2026-12-04', text: T.diary2 }] },
+    { name: D.projects, kids: [{ name: T.launch, text: T.launchText }, { name: T.board, text: T.boardText }, { name: T.map, text: '{ "nodes": [ … ], "edges": [ … ] }' }] },
+    { name: D.meetings, kids: [{ name: D.noteTitle, text: D.intro.replace(/<\/?code>/g, '') }, { name: T.retro, text: T.retroText }] },
+    { name: T.templates, kids: [{ name: T.diary, text: T.tplDiary }, { name: T.tplMeeting, text: T.tplMeetingText }] },
+    { name: T.ideas, text: T.ideasText },
+    { name: T.reading, text: '- [x] Local-first software\n- [ ] Designing Data-Intensive Applications' },
   ];
 
   let path: number[] = $state([]);
@@ -27,7 +32,7 @@
   const list = $derived(path.reduce<Node[]>((l, i) => l[i].kids ?? [], tree));
   const parent = $derived(path.length ? path.slice(0, -1).reduce<Node[]>((l, i) => l[i].kids ?? [], tree) : null);
   const sel = $derived(list[cursor]);
-  const crumbs = $derived(['Equipe', ...path.map((_, d) => pathName(d))]);
+  const crumbs = $derived([D.book, ...path.map((_, d) => pathName(d))]);
 
   function pathName(d: number): string {
     let l = tree;
@@ -105,8 +110,8 @@
 <div
   class="ex"
   role="application"
-  aria-roledescription="explorador de demonstração"
-  aria-label="Explorador de demonstração. Use j e k para mover, l para entrar, h para voltar, hífen para fechar."
+  aria-roledescription={D.explorerRole}
+  aria-label={D.explorerLabel}
   tabindex="0"
   onkeydown={onKey}
   onfocus={() => (focused = true)}
@@ -125,7 +130,7 @@
               <div class="row" class:cur={i === path[path.length - 1]}>{n.kids ? '▸ ' : ''}{n.name}</div>
             {/each}
           {:else}
-            <div class="row cur">Equipe</div>
+            <div class="row cur">{D.book}</div>
           {/if}
         </div>
         <div class="col main" bind:this={col}>
@@ -147,16 +152,16 @@
       </div>
     </div>
   {:else}
-    <div class="closed">Explorador fechado. <kbd>-</kbd> abre de novo.</div>
+    <div class="closed">{U.explorerClosed} <kbd>-</kbd> {U.explorerReopen}</div>
   {/if}
   <div class="legend" aria-hidden="true">
     {#if focused}
-      <span class:hit={pressed === 'j' || pressed === 'k'}><kbd>j</kbd><kbd>k</kbd> mover</span>
-      <span class:hit={pressed === 'l'}><kbd>l</kbd> entrar</span>
-      <span class:hit={pressed === 'h'}><kbd>h</kbd> voltar</span>
-      <span class:hit={pressed === '-'}><kbd>-</kbd> fechar</span>
+      <span class:hit={pressed === 'j' || pressed === 'k'}><kbd>j</kbd><kbd>k</kbd> {U.explorerLegend.move}</span>
+      <span class:hit={pressed === 'l'}><kbd>l</kbd> {U.explorerLegend.enter}</span>
+      <span class:hit={pressed === 'h'}><kbd>h</kbd> {U.explorerLegend.back}</span>
+      <span class:hit={pressed === '-'}><kbd>-</kbd> {U.explorerLegend.close}</span>
     {:else}
-      <span>Clique aqui e use <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> <kbd>h</kbd></span>
+      <span>{D.explorerTry} <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> <kbd>h</kbd></span>
     {/if}
   </div>
 </div>

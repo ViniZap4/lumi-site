@@ -52,3 +52,6 @@ swift test</pre>
   <li>Texto da interface e documentos de operação em pt-BR; código, comentários e specs em inglês.</li>
   <li>Pilares, nesta ordem: segurança/LGPD → desempenho → DX → escala → UX → UI → QA.</li>
 </ul>
+
+<h2>Licença</h2>
+<p>O lumi é código aberto sob a <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a>. Gratuito, para a comunidade: quem modificar e distribuir, ou oferecer como serviço, publica o código. Ao contribuir, você concorda que sua contribuição segue a mesma licença.</p>

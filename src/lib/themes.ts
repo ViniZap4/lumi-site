@@ -31,9 +31,9 @@ export interface ThemeSettings {
 }
 
 /** The picker groups themes like the apps: classics, then identity. */
-export const themeGroups: { label: string; names: string[] }[] = [
-  { label: 'clássicos', names: ['tokyo-night', 'tokyo-day', 'catppuccin-mocha', 'catppuccin-latte', 'dracula', 'obsidian'] },
-  { label: 'identidade', names: ['lgbt-dark', 'lgbt-light', 'trans-dark', 'trans-light', 'transfem', 'transmasc'] },
+export const themeGroups: { id: 'classic' | 'identity'; names: string[] }[] = [
+  { id: 'classic', names: ['tokyo-night', 'tokyo-day', 'catppuccin-mocha', 'catppuccin-latte', 'dracula', 'obsidian'] },
+  { id: 'identity', names: ['lgbt-dark', 'lgbt-light', 'trans-dark', 'trans-light', 'transfem', 'transmasc'] },
 ];
 
 export const themes: Record<string, Theme> = {

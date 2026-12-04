@@ -1,20 +1,26 @@
 <script lang="ts">
   import type { Component } from 'svelte';
   import { groups, pages, findPage, specUrl } from './registry.ts';
+  import { i18n, href, loadDocsDiagrams } from '../i18n/i18n.svelte.ts';
 
   let { slug }: { slug: string } = $props();
 
-  const loaders = import.meta.glob<{ default: Component }>('./pages/*.svelte');
+  // One chunk per page per language: ./pages/<locale>/<slug>.svelte.
+  const loaders = import.meta.glob<{ default: Component }>('./pages/*/*.svelte');
+  const d = $derived(i18n.m.docs);
+  const meta = (s: string) => d.pages[s as keyof typeof d.pages];
   let Page: Component | null = $state(null);
   let loading = $state(false);
 
   $effect(() => {
     const s = slug;
-    const load = loaders[`./pages/${s}.svelte`];
+    const load = loaders[`./pages/${i18n.locale}/${s}.svelte`];
     if (!load) return;
     loading = true;
-    load().then((m) => {
+    const l = i18n.locale;
+    Promise.all([load(), loadDocsDiagrams(l)]).then(([m, dd]) => {
       if (slug === s) {
+        i18n.dd = dd;
         Page = m.default;
         loading = false;
       }
@@ -37,8 +43,9 @@
     if (!terms.length) return [];
     return pages
       .map((p) => {
-        const hay = norm(`${p.title} ${p.summary} ${p.keywords}`);
-        const t = norm(p.title);
+        const pm = meta(p.slug);
+        const hay = norm(`${pm.title} ${pm.summary} ${pm.keywords} ${p.slug}`);
+        const t = norm(pm.title);
         let score = 0;
         for (const term of terms) {
           if (!hay.includes(term)) return null;
@@ -73,10 +80,10 @@
       e.preventDefault();
     } else if (e.key === 'Enter' && results[active]) {
       e.preventDefault();
-      const href = `/docs/${results[active].slug}`;
+      const to = href(`/docs/${results[active].slug}`);
       q = '';
       navOpen = false;
-      document.querySelector<HTMLAnchorElement>(`.sidebar a[href="${href}"]`)?.click();
+      document.querySelector<HTMLAnchorElement>(`.sidebar a[href="${to}"]`)?.click();
     }
   }
   $effect(() => {
@@ -92,29 +99,29 @@
 <svelte:window onkeydown={onWindowKey} />
 
 <div class="docs">
-  <aside class="sidebar" class:open={navOpen} aria-label="Documentação">
+  <aside class="sidebar" class:open={navOpen} aria-label={d.nav}>
     <button class="toggle" onclick={() => (navOpen = !navOpen)} aria-expanded={navOpen} aria-controls="docnav">
-      <span>{page.title}</span><span class="chev" aria-hidden="true">▾</span>
+      <span>{meta(page.slug).title}</span><span class="chev" aria-hidden="true">▾</span>
     </button>
     <div class="navin" id="docnav">
       <div class="search">
-        <input bind:this={input} bind:value={q} type="search" placeholder="Buscar nas docs" aria-label="Buscar nas docs" onkeydown={onSearchKey} />
+        <input bind:this={input} bind:value={q} type="search" placeholder={d.search} aria-label={d.search} onkeydown={onSearchKey} />
         <kbd aria-hidden="true">/</kbd>
       </div>
       {#if q}
         <ul class="results" aria-live="polite">
           {#each results as r, i (r.slug)}
-            <li><a href="/docs/{r.slug}" class:act={i === active} onclick={() => (q = '')}><b>{r.title}</b><small>{r.summary}</small></a></li>
+            <li><a href={href(`/docs/${r.slug}`)} class:act={i === active} onclick={() => (q = '')}><b>{meta(r.slug).title}</b><small>{meta(r.slug).summary}</small></a></li>
           {:else}
-            <li class="none">Nada com “{q}”.</li>
+            <li class="none">{d.none(q)}</li>
           {/each}
         </ul>
       {/if}
       <nav>
-        {#each groups as g (g.label)}
-          <div class="g">{g.label}</div>
+        {#each groups as g (g.id)}
+          <div class="g">{d.groups[g.id]}</div>
           {#each g.pages as p (p.slug)}
-            <a href="/docs/{p.slug}" aria-current={p.slug === slug ? 'page' : undefined}>{p.title}</a>
+            <a href={href(`/docs/${p.slug}`)} aria-current={p.slug === slug ? 'page' : undefined}>{meta(p.slug).title}</a>
           {/each}
         {/each}
       </nav>
@@ -123,8 +130,8 @@
 
   <article class="content">
     <div class="meta">
-      <span class="grp">{groups.find((g) => g.pages.includes(page))?.label}</span>
-      <span class="specs">Resume
+      <span class="grp">{d.groups[groups.find((g) => g.pages.includes(page))?.id ?? 'start']}</span>
+      <span class="specs">{d.summarizes}
         {#each page.specs as s, i (s)}{#if i}, {/if}<a href={specUrl(s)} target="_blank" rel="noopener"><code>{s}</code></a>{/each}
       </span>
     </div>
@@ -133,9 +140,9 @@
         {#key Page}<div class="page-in"><Page /></div>{/key}
       {/if}
     </div>
-    <nav class="pn" aria-label="Página anterior e próxima">
-      {#if prev}<a href="/docs/{prev.slug}" class="prev"><small>Anterior</small>{prev.title}</a>{:else}<span></span>{/if}
-      {#if next}<a href="/docs/{next.slug}" class="next"><small>Próxima</small>{next.title}</a>{/if}
+    <nav class="pn" aria-label={d.prevNext}>
+      {#if prev}<a href={href(`/docs/${prev.slug}`)} class="prev"><small>{d.prev}</small>{meta(prev.slug).title}</a>{:else}<span></span>{/if}
+      {#if next}<a href={href(`/docs/${next.slug}`)} class="next"><small>{d.next}</small>{meta(next.slug).title}</a>{/if}
     </nav>
   </article>
 </div>

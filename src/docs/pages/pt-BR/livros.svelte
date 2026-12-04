@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Figure from '../../diagrams/Figure.svelte';
-  import BooksModel from '../../diagrams/BooksModel.svelte';
+  import Figure from '../../../diagrams/Figure.svelte';
+  import BooksModel from '../../../diagrams/BooksModel.svelte';
 </script>
 
 <h1 id="doc-title" tabindex="-1">Livros e contas</h1>

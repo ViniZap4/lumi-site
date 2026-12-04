@@ -1,31 +1,26 @@
 <script lang="ts">
   import Arrow from './Arrow.svelte';
+  import { i18n } from '../i18n/i18n.svelte.ts';
   const uid = $props.id();
+  const t = $derived(i18n.m.diagrams.sync);
   const C = 92;
   const S = 388;
   // [direction, label, detail, accent]
-  const steps: [1 | -1 | 0, string, string, boolean][] = [
-    [1, 'POST …/ws-ticket {mode}', 'edit ou read', false],
-    [-1, '{ticket, crdt_epoch}', 'uso único, vale 30 s', false],
-    [1, 'WS ?ticket=… com Y.Doc vazio', 'nunca semeia texto local', true],
-    [-1, 'SyncStep1 (state vector)', '', false],
-    [1, 'SyncStep1 + SyncStep2', '', false],
-    [-1, 'SyncStep2: o que falta', 'agora sim: AO VIVO', true],
-    [0, 'edições como operações em intervalos', 'nunca “substituir tudo”', true],
-  ];
+  const shape: [1 | -1 | 0, boolean][] = [[1, false], [-1, false], [1, true], [-1, false], [1, false], [-1, true], [0, true]];
+  const steps = $derived(shape.map(([dir, acc], i) => [dir, t.steps[i][0], t.steps[i][1], acc] as [1 | -1 | 0, string, string, boolean]));
   const y0 = 74;
   const dy = 42;
 </script>
 
 <svg class="dg" viewBox="0 0 480 {y0 + steps.length * dy + 20}" role="img" aria-labelledby="{uid}-t {uid}-d">
-  <title id="{uid}-t">Como um cliente entra numa nota ao vivo</title>
-  <desc id="{uid}-d">O cliente pede um ticket de WebSocket, recebe o ticket e o crdt_epoch da nota, abre o socket com um documento Yjs vazio, troca SyncStep1 e SyncStep2 com o servidor e só depois de receber o SyncStep2 passa a editar, sempre com operações mínimas em intervalos.</desc>
+  <title id="{uid}-t">{t.title}</title>
+  <desc id="{uid}-d">{t.desc}</desc>
 
   <g data-step={0} style:--i={0}>
     <rect x={C - 66} y={10} width={132} height={40} rx={10} class="box hi" />
-    <text x={C} y={35} text-anchor="middle" font-weight="620">Cliente</text>
+    <text x={C} y={35} text-anchor="middle" font-weight="620">{t.client}</text>
     <rect x={S - 66} y={10} width={132} height={40} rx={10} class="box" />
-    <text x={S} y={35} text-anchor="middle" font-weight="620">Servidor</text>
+    <text x={S} y={35} text-anchor="middle" font-weight="620">{t.server}</text>
   </g>
   <line x1={C} x2={C} y1={50} y2={y0 + steps.length * dy} class="ln dash" />
   <line x1={S} x2={S} y1={50} y2={y0 + steps.length * dy} class="ln dash" />

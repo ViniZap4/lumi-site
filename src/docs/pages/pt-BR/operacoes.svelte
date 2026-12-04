@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Figure from '../../diagrams/Figure.svelte';
-  import OpsFlow from '../../diagrams/OpsFlow.svelte';
+  import Figure from '../../../diagrams/Figure.svelte';
+  import OpsFlow from '../../../diagrams/OpsFlow.svelte';
 </script>
 
 <h1 id="doc-title" tabindex="-1">Operações (lumi-ops/1)</h1>

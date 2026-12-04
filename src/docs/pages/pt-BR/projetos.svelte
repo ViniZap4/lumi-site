@@ -1,5 +1,5 @@
 <script lang="ts">
-  import KeyTable from '../KeyTable.svelte';
+  import KeyTable from '../../KeyTable.svelte';
 </script>
 
 <h1 id="doc-title" tabindex="-1">Projetos e tarefas</h1>

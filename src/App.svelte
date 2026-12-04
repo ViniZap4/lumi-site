@@ -2,70 +2,95 @@
   import { onMount } from 'svelte';
   import Nav from './lib/Nav.svelte';
   import Footer from './lib/Footer.svelte';
+  import LangBanner from './lib/LangBanner.svelte';
   import Landing from './landing/Landing.svelte';
   import DocsView from './docs/DocsView.svelte';
   import { findPage, legacy } from './docs/registry.ts';
   import { applyTheme, resolveTheme, loadThemeSettings, watchSystemTheme, type ThemeMode } from './lib/themes.ts';
-
-  const BASE = 'https://lumi-note.vercel.app';
-  const HOME_TITLE = 'lumi — notas em markdown, no seu disco, ao vivo';
-  const HOME_DESC =
-    'lumi é um sistema de notas local-first em markdown. Livros portáteis, colaboração ao vivo por CRDT num servidor seu, apps para web, Mac e terminal com o mesmo teclado vim.';
+  import { i18n, loadCatalog, setLocale } from './i18n/i18n.svelte.ts';
+  import { splitPath, localePath, preferredLocale, storedLocale, type Locale } from './i18n/locales.ts';
+  import { headFor } from './i18n/seo.ts';
 
   let mode: ThemeMode = $state('auto');
   let darkName = $state('tokyo-night');
   let lightName = $state('tokyo-day');
   let route: 'home' | 'docs' = $state('home');
   let slug = $state('instalar');
+  /** The current page without the language prefix: "/" or "/docs/<slug>". */
+  let rest = $state('/');
+  let suggest: Locale | null = $state(null);
 
   function setMeta(sel: string, value: string) {
     document.querySelector(sel)?.setAttribute('content', value);
   }
 
-  function updateMeta() {
-    const page = route === 'docs' ? findPage(slug) : undefined;
-    const title = page ? `${page.title} — docs do lumi` : HOME_TITLE;
-    const desc = page ? page.summary : HOME_DESC;
-    const url = `${BASE}${page ? `/docs/${page.slug}` : '/'}`;
-    document.title = title;
-    setMeta('meta[name="description"]', desc);
-    setMeta('meta[property="og:title"]', title);
-    setMeta('meta[property="og:description"]', desc);
-    setMeta('meta[property="og:url"]', url);
-    setMeta('meta[name="twitter:title"]', title);
-    setMeta('meta[name="twitter:description"]', desc);
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
-  }
-
-  function readRoute() {
-    const path = window.location.pathname.replace(/\/+$/, '');
-    if (path.startsWith('/docs')) {
-      let s = path.slice(5).replace(/^\//, '') || 'instalar';
-      if (legacy[s]) {
-        s = legacy[s];
-        history.replaceState({}, '', `/docs/${s}`);
+  function updateHead() {
+    const h = headFor(i18n.locale, rest, i18n.m);
+    const root = document.documentElement;
+    root.lang = h.lang;
+    document.title = h.title;
+    setMeta('meta[name="description"]', h.desc);
+    setMeta('meta[property="og:title"]', h.title);
+    setMeta('meta[property="og:description"]', h.ogDesc);
+    setMeta('meta[property="og:url"]', h.url);
+    setMeta('meta[property="og:locale"]', h.ogLocale);
+    document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((el, i) => el.setAttribute('content', h.ogLocaleAlt[i] ?? ''));
+    setMeta('meta[property="og:image:alt"]', h.imageAlt);
+    setMeta('meta[name="twitter:title"]', h.title);
+    setMeta('meta[name="twitter:description"]', h.ogDesc);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', h.url);
+    for (const [lang, url] of h.alternates) document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`)?.setAttribute('href', url);
+    const ld = document.getElementById('ld');
+    if (ld) {
+      try {
+        const data = JSON.parse(ld.textContent || '{}');
+        data.inLanguage = h.lang;
+        data.description = h.jsonLdDesc;
+        ld.textContent = JSON.stringify(data, null, 2);
+      } catch {
+        /* leave the static JSON-LD alone */
       }
-      if (!findPage(s)) {
-        s = 'instalar';
-        history.replaceState({}, '', '/docs/instalar');
-      }
-      route = 'docs';
-      slug = s;
-    } else {
-      route = 'home';
     }
-    updateMeta();
   }
 
-  function navigate(href: string) {
+  let seq = 0;
+  async function readRoute() {
+    const n = ++seq;
+    const { locale, rest: r } = splitPath(window.location.pathname.replace(/\/+$/, '') || '/');
+    let next = r;
+    let nextRoute: 'home' | 'docs' = 'home';
+    let nextSlug = slug;
+    if (r.startsWith('/docs')) {
+      let s = r.slice(5).replace(/^\//, '') || 'instalar';
+      if (legacy[s]) s = legacy[s];
+      if (!findPage(s)) s = 'instalar';
+      next = `/docs/${s}`;
+      if (next !== r) history.replaceState({}, '', localePath(locale, next) + location.hash);
+      nextRoute = 'docs';
+      nextSlug = s;
+    } else {
+      next = '/';
+    }
+    if (locale !== i18n.locale) {
+      const m = await loadCatalog(locale);
+      if (n !== seq) return; // a newer navigation won
+      setLocale(locale, m);
+    }
+    route = nextRoute;
+    slug = nextSlug;
+    rest = next;
+    updateHead();
+  }
+
+  async function navigate(href: string) {
     const [path, hash] = href.split('#');
     history.pushState({}, '', href);
-    readRoute();
+    await readRoute();
     requestAnimationFrame(() => {
       if (hash) document.getElementById(hash)?.scrollIntoView();
       else window.scrollTo(0, 0);
       // Move focus to the new content for keyboard and screen readers.
-      if (!hash && path.startsWith('/docs')) document.getElementById('doc-title')?.focus({ preventScroll: true });
+      if (!hash && splitPath(path).rest.startsWith('/docs')) document.getElementById('doc-title')?.focus({ preventScroll: true });
     });
   }
 
@@ -77,7 +102,7 @@
     if (href.startsWith('#')) {
       if (route === 'home' || document.getElementById(href.slice(1))) return; // native in-page scroll
       e.preventDefault();
-      navigate('/' + href);
+      navigate(localePath(i18n.locale, '/' + href));
       return;
     }
     if (href.startsWith('/')) {
@@ -94,6 +119,12 @@
     applyTheme(resolveTheme(mode, darkName, lightName));
     readRoute();
     if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+    // First visit to "/": offer the visitor's language, never redirect.
+    if (location.pathname === '/') {
+      const stored = storedLocale();
+      const want = stored ?? preferredLocale(navigator.languages ?? [navigator.language]);
+      if (want && want !== 'pt-BR') suggest = want;
+    }
     window.addEventListener('popstate', readRoute);
     document.addEventListener('click', onClick);
     const stop = watchSystemTheme(() => {
@@ -111,13 +142,18 @@
   });
 </script>
 
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<Nav {route} bind:mode bind:darkName bind:lightName />
+<a class="skip" href="#conteudo">{i18n.m.common.skip}</a>
+<Nav {route} {rest} bind:mode bind:darkName bind:lightName />
 <div id="conteudo">
-  {#if route === 'docs'}
-    <DocsView {slug} />
-  {:else}
-    <Landing />
-  {/if}
+  {#key i18n.locale}
+    {#if route === 'docs'}
+      <DocsView {slug} />
+    {:else}
+      <Landing />
+    {/if}
+  {/key}
 </div>
-<Footer />
+<Footer {rest} />
+{#if suggest && i18n.locale === 'pt-BR' && rest === '/'}
+  <LangBanner to={suggest} ondone={() => (suggest = null)} />
+{/if}

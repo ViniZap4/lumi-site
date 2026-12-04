@@ -1,6 +1,10 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { inview, reducedMotion } from '../lib/motion.ts';
+  import { i18n } from '../i18n/i18n.svelte.ts';
+
+  const D = i18n.m.demo; // the page re-mounts on a language change
+  const V = i18n.m.landing.views;
 
   // A board that is a markdown file. Once on view, one card travels to
   // "Feito" (lift 1.04, a lean, lands on bouncy; neighbours make room on
@@ -9,16 +13,16 @@
 
   type Card = { id: string; text: string; due?: string };
   const cards: Record<string, Card> = {
-    a: { id: 'a', text: 'Gravar o vídeo da demo', due: '12 dez' },
-    b: { id: 'b', text: 'Revisar a página de docs' },
-    c: { id: 'c', text: 'Escrever o anúncio', due: '10 dez' },
-    d: { id: 'd', text: 'Fechar a lista de mudanças' },
-    e: { id: 'e', text: 'Testar o modo offline' },
+    a: { id: 'a', text: D.cards.a, due: D.dueVideo },
+    b: { id: 'b', text: D.cards.b },
+    c: { id: 'c', text: D.cards.c, due: D.due },
+    d: { id: 'd', text: D.cards.d },
+    e: { id: 'e', text: D.cards.e },
   };
   let lanes = $state([
-    { title: 'A fazer', ids: ['a', 'b'] },
-    { title: 'Fazendo', ids: ['c'] },
-    { title: 'Feito', ids: ['d', 'e'] },
+    { title: D.lanes[0], ids: ['a', 'b'] },
+    { title: D.lanes[1], ids: ['c'] },
+    { title: D.lanes[2], ids: ['d', 'e'] },
   ]);
   let board: HTMLDivElement | undefined = $state();
   let played = false;
@@ -81,7 +85,7 @@
 
 <div class="kb" bind:this={board} use:inview={{ enter: play, threshold: 0.6 }}>
   {#each lanes as lane, li (lane.title)}
-    <section class="lane" aria-label="{lane.title}, {lane.ids.length} cartões">
+    <section class="lane" aria-label={V.kanbanLane(lane.title, lane.ids.length)}>
       <header><span>{lane.title}</span><span class="n">{#key lane.ids.length}<span class="roll">{lane.ids.length}</span>{/key}</span></header>
       {#each lane.ids as id (id)}
         <button class="card" class:done={li === lanes.length - 1} data-card={id} onclick={() => onClick(id)} onkeydown={(e) => onKey(e, id)}>
@@ -92,7 +96,7 @@
     </section>
   {/each}
 </div>
-<p class="hint">Clique num cartão, ou foque e use <kbd>H</kbd> <kbd>L</kbd>. No disco: <code>## Feito</code> e <code>- [x] …</code></p>
+<p class="hint">{@html V.kanbanHint}</p>
 
 <style>
   .kb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -113,7 +117,7 @@
   .due { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ink-3); }
   .due svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; }
   .hint { margin-top: 10px; font-size: 12.5px; color: var(--ink-3); }
-  .hint code { font-size: 11.5px; padding: 1px 4px; border-radius: 4px; background: var(--surface-2); color: var(--ink-2); }
+  .hint :global(code) { font-size: 11.5px; padding: 1px 4px; border-radius: 4px; background: var(--surface-2); color: var(--ink-2); }
   @media (max-width: 520px) { .card { font-size: 12px; padding: 8px; } .lane { padding: 6px; min-height: 330px; } .kb { gap: 6px; } }
   @media (prefers-reduced-motion: reduce) { .roll { animation: none; } }
 </style>

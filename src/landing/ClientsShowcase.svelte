@@ -1,12 +1,17 @@
 <script lang="ts">
   import TerminalPanel from './TerminalPanel.svelte';
+  import { i18n } from '../i18n/i18n.svelte.ts';
+
+  const C = $derived(i18n.m.landing.clients);
+  const D = $derived(i18n.m.demo);
+  const U = $derived(i18n.m.ui);
 
   // One segmented switch like the apps' view token; the panel arrives on
   // the gentle spring (DESIGN-LANGUAGE §6.10 row 20, a scope change).
   const tabs = [
     { id: 'mac', label: 'Mac' },
     { id: 'web', label: 'Web' },
-    { id: 'tui', label: 'Terminal' },
+    { id: 'tui', label: '' },
   ] as const;
   let tab: (typeof tabs)[number]['id'] = $state('mac');
 
@@ -21,9 +26,9 @@
 </script>
 
 <div class="cs">
-  <div class="seg" role="tablist" aria-label="Clientes" tabindex="-1" onkeydown={onKey}>
+  <div class="seg" role="tablist" aria-label={C.tabsLabel} tabindex="-1" onkeydown={onKey}>
     {#each tabs as t (t.id)}
-      <button role="tab" id="tab-{t.id}" data-tab={t.id} aria-selected={tab === t.id} aria-controls="panel-clients" tabindex={tab === t.id ? 0 : -1} onclick={() => (tab = t.id)}>{t.label}</button>
+      <button role="tab" id="tab-{t.id}" data-tab={t.id} aria-selected={tab === t.id} aria-controls="panel-clients" tabindex={tab === t.id ? 0 : -1} onclick={() => (tab = t.id)}>{t.label || C.terminal}</button>
     {/each}
   </div>
 
@@ -31,28 +36,28 @@
     {#key tab}
       <div class="shot">
         {#if tab === 'mac'}
-          <div class="mac" role="img" aria-label="O app do Mac: a nota ocupa a janela, sem barra de título, com a paleta de comandos aberta em vidro">
+          <div class="mac" role="img" aria-label={C.macAlt}>
             <div class="lights"><i></i><i></i><i></i></div>
             <div class="pg">
               <div class="l t"></div><div class="l w90"></div><div class="l w70"></div><div class="l w80"></div><div class="l w50"></div>
             </div>
             <div class="palette">
-              <div class="q">Space Space · <span>buscar comandos…</span></div>
-              <div class="it on">Nova nota a partir de modelo <kbd>Space</kbd><kbd>n</kbd><kbd>t</kbd></div>
-              <div class="it">Agenda <kbd>Space</kbd><kbd>d</kbd><kbd>a</kbd></div>
-              <div class="it">Dividir na vertical <kbd>Ctrl-w</kbd><kbd>v</kbd></div>
-              <div class="it">Modo zen <kbd>Space</kbd><kbd>z</kbd></div>
+              <div class="q">Space Space · <span>{U.paletteQuery}</span></div>
+              <div class="it on">{U.palette[0]} <kbd>Space</kbd><kbd>n</kbd><kbd>t</kbd></div>
+              <div class="it">{U.palette[1]} <kbd>Space</kbd><kbd>d</kbd><kbd>a</kbd></div>
+              <div class="it">{U.palette[2]} <kbd>Ctrl-w</kbd><kbd>v</kbd></div>
+              <div class="it">{U.palette[3]} <kbd>Space</kbd><kbd>z</kbd></div>
             </div>
-            <div class="ml"><span class="pill">NORMAL</span><span>Equipe / reuniões / Lançamento da v1</span><span class="dot"></span></div>
+            <div class="ml"><span class="pill">{U.normal}</span><span>{D.book} / {D.meetings} / {D.noteTitle}</span><span class="dot"></span></div>
           </div>
         {:else if tab === 'web'}
-          <div class="web" role="img" aria-label="O cliente web num navegador: duas notas lado a lado em divisões, com a prévia ao vivo">
-            <div class="url"><i></i><i></i><i></i><span>lumi.seu-servidor.example/#/b/…/n/…</span></div>
+          <div class="web" role="img" aria-label={C.webAlt}>
+            <div class="url"><i></i><i></i><i></i><span>{C.webUrl}</span></div>
             <div class="split">
               <div class="pane focus"><div class="l t"></div><div class="l w90"></div><div class="l w70"></div><div class="l w80"></div><div class="l w60"></div></div>
               <div class="pane"><div class="l t w60"></div><div class="l w80"></div><div class="l w90"></div><div class="l w40"></div></div>
             </div>
-            <div class="ml"><span class="pill ins">INSERIR</span><span>Equipe / Projetos / Lançamento</span><span class="peers"><b>A</b><b>B</b></span><span class="dot"></span></div>
+            <div class="ml"><span class="pill ins">{U.insert}</span><span>{D.book} / {D.projects} / {D.tree.launch}</span><span class="peers"><b>A</b><b>B</b></span><span class="dot"></span></div>
           </div>
         {:else}
           <TerminalPanel />
@@ -61,16 +66,16 @@
       <div class="facts">
         {#if tab === 'mac'}
           <h3>Mac</h3>
-          <p>SwiftUI nativo, com motor vim próprio (registros, macros, objetos de texto, <code>.vimrc</code>). Edita offline com réplica local e entra na mesma conta do terminal por um link de aparelho que sempre pede sua permissão.</p>
-          <ul><li>macOS 14+, Apple Silicon e Intel</li><li>Vidro nos painéis flutuantes no macOS 26</li><li>IA opcional no próprio app, desligada por padrão</li></ul>
+          <p>{@html C.mac.p}</p>
+          <ul>{#each C.mac.li as li, i (i)}<li>{@html li}</li>{/each}</ul>
         {:else if tab === 'web'}
           <h3>Web</h3>
-          <p>Svelte 5 com CodeMirror e modo vim. Divisões, quadros, canvas, projetos e calendário, tudo carregado sob demanda. Funciona offline depois da primeira visita, com réplicas no IndexedDB.</p>
-          <ul><li>Servido pelo seu próprio servidor</li><li>Leitura, ao vivo e fonte, com prévia lado a lado</li><li>Leitor público anônimo para livros publicados</li></ul>
+          <p>{@html C.web.p}</p>
+          <ul>{#each C.web.li as li, i (i)}<li>{@html li}</li>{/each}</ul>
         {:else}
-          <h3>Terminal</h3>
-          <p>Go com Bubbletea: explorador em colunas, markdown desenhado com calma, quadros e canvas legíveis. Edita no seu <code>$EDITOR</code> e envia com um diff de três vias, sem perder o que outra pessoa escreveu ao mesmo tempo.</p>
-          <ul><li>macOS, Linux e Windows</li><li>Comandos: <code>lumi agenda</code>, <code>lumi open</code>, <code>lumi mcp</code></li><li>Mesmo mapa de teclas dos apps</li></ul>
+          <h3>{C.terminal}</h3>
+          <p>{@html C.tui.p}</p>
+          <ul>{#each C.tui.li as li, i (i)}<li>{@html li}</li>{/each}</ul>
         {/if}
       </div>
     {/key}
@@ -90,7 +95,7 @@
   .facts p { color: var(--ink-2); font-size: 15px; }
   .facts ul { margin-top: 12px; display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
   .facts li::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 99px; background: var(--accent); margin: 0 10px 2px 2px; }
-  .facts code { font-size: 12.5px; padding: 1px 5px; border-radius: 4px; background: var(--surface-2); }
+  .facts :global(code) { font-size: 12.5px; padding: 1px 5px; border-radius: 4px; background: var(--surface-2); }
 
   .mac, .web { position: relative; border-radius: 14px; background: var(--color-background); box-shadow: var(--elev-3); overflow: hidden; min-height: 300px; }
   .lights, .url { display: flex; gap: 6px; padding: 10px 12px; align-items: center; }

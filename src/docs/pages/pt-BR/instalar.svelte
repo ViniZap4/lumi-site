@@ -1,11 +1,13 @@
 <script lang="ts">
-  import { release } from '../../lib/release.ts';
+  import { release, releaseDate, assetWhat } from '../../../lib/release.ts';
 </script>
 
 <h1 id="doc-title" tabindex="-1">Instalar os apps</h1>
 <p class="lede">O lumi tem três clientes: o app do Mac, o terminal (TUI) e a web. Todos abrem livros locais; para escrever junto com alguém, você entra numa conta de um <a href="/docs/servidor">servidor lumi</a>.</p>
 
-<div class="callout"><span class="t">Versão atual: {release.tag}</span>Publicada em {release.date}. Os arquivos ficam na <a href={release.page}>página da versão no GitHub</a>, junto do <code>SHA256SUMS.txt</code>.</div>
+<p>Os apps estão em <strong>português e inglês</strong>: o idioma segue o do sistema, e dá para escolher em Ajustes → Idioma.</p>
+
+<div class="callout"><span class="t">Versão atual: {release.tag}</span>Publicada em {releaseDate('pt-BR')}. Os arquivos ficam na <a href={release.page}>página da versão no GitHub</a>, junto do <code>SHA256SUMS.txt</code>.</div>
 
 <h2>Mac</h2>
 <ol>
@@ -21,7 +23,7 @@
   <thead><tr><th>Sistema</th><th>Arquivo</th></tr></thead>
   <tbody>
     {#each release.assets.slice(1) as a (a.file)}
-      <tr><td>{a.os.replace('Terminal · ', '')} {a.what}</td><td class="wrap"><a href={release.url(a.file)}><code>{a.file}</code></a></td></tr>
+      <tr><td>{a.os.replace('Terminal · ', '')} {assetWhat(a, 'pt-BR')}</td><td class="wrap"><a href={release.url(a.file)}><code>{a.file}</code></a></td></tr>
     {/each}
   </tbody>
 </table></div>
