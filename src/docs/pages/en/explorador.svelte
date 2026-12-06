@@ -7,7 +7,7 @@
 
 <h2>Open it</h2>
 <p><kbd>-</kbd>, <kbd>Space</kbd> <kbd>e</kbd>, <code>:explore</code>, the corner button or the palette. On narrow screens it becomes a full-height sheet; in the terminal, a bordered box.</p>
-<p>When you open a book, lumi follows the “When opening a book” setting (per device): the explorer at the root (default), at the last note's folder, or the last note in the same state, with the splits, each pane's mode and the scroll position.</p>
+<p>When you open a book, lumi follows the “When a book opens” setting (per device): the explorer at the root (default), at the last note's folder, or the last note in the same state, with the splits, each pane's mode and the scroll position.</p>
 
 <h2>Explorer keys</h2>
 <KeyTable rows={[

@@ -23,7 +23,7 @@
   <li>The side holding the session sees the request. The app <strong>always asks</strong>: “lumi in Terminal wants to sign in as alice on …”.</li>
   <li>Once approved, a single-use code valid for 120 s is issued; the requester exchanges it for its own session, revocable on its own.</li>
 </ol>
-<p>Signing out has three levels: “Sign out of this app”, “Sign out on this Mac” (ends the device's sessions) and “Remove account”.</p>
+<p>Signing out has three levels: “Sign out” (this app; on the web “Sign out of this device”), “Sign out on this Mac (app + Terminal)” (ends the device's sessions) and “Remove account”.</p>
 
 <h2>Books</h2>
 <p>The device's book list lives in <code>~/.config/lumi/books.yaml</code>, written byte for byte the same by the app and the terminal. The web keeps the same model in IndexedDB, with linked books only.</p>

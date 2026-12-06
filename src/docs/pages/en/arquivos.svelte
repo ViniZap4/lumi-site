@@ -22,7 +22,7 @@ kanban-plugin: board
 <ul>
   <li><code>kanban-plugin: board</code> (or <code>basic</code>) makes the note open as a board.</li>
   <li>Each <code>## Heading</code> is a lane; each task item is a card.</li>
-  <li>Done is the lane: moving a card to <code>**Complete**</code> checks the <code>[x]</code>, moving it out unchecks it. The checkboxes stay hidden unless you turn on “Show complete checkbox” (writes <code>"show-checkboxes": true</code>, which Obsidian also honors).</li>
+  <li>Done is the lane: moving a card to <code>**Complete**</code> checks the <code>[x]</code>, moving it out unchecks it. The checkboxes stay hidden unless you turn on “Show the done checkbox” (writes <code>"show-checkboxes": true</code>, which Obsidian also honors).</li>
   <li>The plugin's <code>%% kanban:settings … %%</code> block at the end of the file is preserved.</li>
   <li>Cards show due, scheduled, start, reminder, recurrence and priority read from the <a href="/en/docs/datas">date tokens</a>. <code>lumi-wip</code> in the frontmatter sets per-lane limits (they warn, they don't block).</li>
 </ul>
