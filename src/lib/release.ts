@@ -2,7 +2,7 @@
 // each release: `gh release view -R ViniZap4/lumi`.
 import type { Locale } from '../i18n/locales.ts';
 
-const tag = 'v0.2.0';
+const tag = 'v0.3.0';
 const base = `https://github.com/ViniZap4/lumi/releases/download/${tag}/`;
 
 export interface Asset {
@@ -16,7 +16,7 @@ export const release = {
   tag,
   version: tag.slice(1),
   /** Publication day (ISO); format with releaseDate(locale). */
-  date: '2026-12-04',
+  date: '2026-12-07',
   page: `https://github.com/ViniZap4/lumi/releases/tag/${tag}`,
   sums: 'SHA256SUMS.txt',
   url: (file: string) => base + file,
