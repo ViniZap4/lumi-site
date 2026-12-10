@@ -18,20 +18,20 @@ table { border-collapse: collapse; }
    the exact theme inline on <html>, which wins over these. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    --color-primary: #2266cc;
-    --color-secondary: #9854f1;
-    --color-accent: #007197;
-    --color-muted: #8990b3;
-    --color-background: #d5d6db;
-    --color-selected-bg: #c4c8da;
-    --color-overlay-bg: #e9e9ec;
-    --color-text: #2f56ad;
-    --color-text-dim: #8990b3;
-    --color-border: #a8aecb;
-    --color-separator: #c4c8da;
-    --color-error: #f52a65;
-    --color-warning: #8c6c3e;
-    --color-info: #007197;
+    --color-primary: #1f5bc4;
+    --color-secondary: #7a3fd1;
+    --color-accent: #00688a;
+    --color-muted: #6b7390;
+    --color-background: #e9ebf2;
+    --color-selected-bg: #d6dbea;
+    --color-overlay-bg: #f6f7fb;
+    --color-text: #1f2a55;
+    --color-text-dim: #545c80;
+    --color-border: #b3bad6;
+    --color-separator: #d6dbea;
+    --color-error: #c4174c;
+    --color-warning: #7a5a1e;
+    --color-info: #00688a;
   }
 }
 
@@ -54,7 +54,7 @@ body {
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
-:root[data-theme='light'] { --ink-3: color-mix(in oklch, var(--color-text) 70%, var(--color-background)); }
+:root[data-theme='light'] { --ink-3: color-mix(in oklch, var(--color-text) 82%, var(--color-background)); --ok: #2e7d32; }
 ::selection { background: color-mix(in oklch, var(--color-primary) 32%, transparent); }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
 a { color: var(--accent-ink); text-decoration: none; }

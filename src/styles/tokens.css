@@ -163,7 +163,8 @@
   --surface-3: color-mix(in oklch, var(--color-text) 5%, var(--color-overlay-bg));
   --scrim: color-mix(in oklch, var(--color-background) 35%, rgb(28 32 56 / 0.2));
   --hairline: color-mix(in oklch, var(--color-border) 70%, transparent);
-  --ink-3: color-mix(in oklch, var(--color-text) 66%, var(--color-background));
+  --ink-3: color-mix(in oklch, var(--color-text) 82%, var(--color-background));
+  --ok: #2e7d32;
 }
 
 /* Movimento: suave — the same choreography without overshoot (every
