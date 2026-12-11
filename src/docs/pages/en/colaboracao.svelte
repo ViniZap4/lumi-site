@@ -31,7 +31,7 @@
 </Figure>
 <ul>
   <li>After the first SyncStep2, each note has a replica: IndexedDB <code>lumi-offline</code> on the web, <code>Application Support/lumi/replicas/</code> on the Mac.</li>
-  <li>A cold open with no network works and is editable. “Pending N” counts the edits the server hasn't confirmed yet.</li>
+  <li>A cold open with no network works and is editable. “Pending” marks the edits the server hasn't confirmed yet.</li>
   <li>Receiving SyncStep2 doesn't prove the server stored everything: the replica is only cleared after a confirmation (the Mac sends a probe; the web checks <code>/state-vector</code>).</li>
   <li><strong>LGPD</strong> (Brazil's data protection law): signing out, having the session ended or losing access to the book wipes the replicas, after offering an export.</li>
 </ul>

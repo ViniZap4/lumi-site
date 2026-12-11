@@ -31,7 +31,7 @@
 </Figure>
 <ul>
   <li>Depois do primeiro SyncStep2, cada nota tem uma réplica: IndexedDB <code>lumi-offline</code> na web, <code>Application Support/lumi/replicas/</code> no Mac.</li>
-  <li>Abrir a frio, sem rede, funciona e é editável. “Pendente N” conta as edições ainda não confirmadas pelo servidor.</li>
+  <li>Abrir a frio, sem rede, funciona e é editável. “Pendente” marca as edições ainda não confirmadas pelo servidor.</li>
   <li>Receber o SyncStep2 não prova que o servidor guardou tudo: a réplica só é apagada depois de uma confirmação (o Mac manda uma sonda; a web consulta <code>/state-vector</code>).</li>
   <li><strong>LGPD</strong>: sair da conta, ter a sessão encerrada ou perder o acesso ao livro apaga as réplicas, depois de oferecer exportar.</li>
 </ul>

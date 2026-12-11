@@ -44,7 +44,7 @@ lumi open equipe/reuniões/pauta         <span class="c"># abre no app do Mac, o
 
 <h2>Primeira vez</h2>
 <ol>
-  <li>Web e Mac perguntam <em>“Como você gosta de escrever?”</em>: <strong>Vim</strong> (padrão), <strong>Teclado padrão</strong> ou <strong>Me ensine</strong>. Dá para mudar em Ajustes → Teclado. O terminal é só vim.</li>
+  <li>Na web e no Mac as teclas do vim vêm ligadas; dá para desligar em Configurações → Vim → <strong>Teclas do vim</strong>. O terminal é só vim.</li>
   <li>Crie um livro local (uma pasta) ou entre num servidor com um link de convite.</li>
   <li>Aperte <kbd>-</kbd> para abrir o explorador e <kbd>Space</kbd> <kbd>Space</kbd> para os comandos. <kbd>?</kbd> mostra todas as teclas.</li>
 </ol>

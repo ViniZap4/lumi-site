@@ -44,7 +44,7 @@ lumi open equipo/reuniones/agenda       <span class="c"># abre en la app de Mac,
 
 <h2>La primera vez</h2>
 <ol>
-  <li>La web y la Mac preguntan <em>“How do you like to write?”</em> (¿cómo te gusta escribir?): <strong>Vim</strong> (por defecto), <strong>Standard keyboard</strong> (teclado estándar) o <strong>Teach me</strong> (enséñame). Puedes cambiarlo en Settings → Keyboard. La terminal es solo vim.</li>
+  <li>En la web y en la Mac las teclas de vim vienen activadas; se desactivan en Settings → Vim → <strong>Vim keybindings</strong> (Configurações → Vim → Teclas do vim en portugués). La terminal es solo vim.</li>
   <li>Crea un libro local (una carpeta) o entra a un servidor con un enlace de invitación.</li>
   <li>Presiona <kbd>-</kbd> para abrir el explorador y <kbd>Space</kbd> <kbd>Space</kbd> para los comandos. <kbd>?</kbd> muestra todas las teclas.</li>
 </ol>

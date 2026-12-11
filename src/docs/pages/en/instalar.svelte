@@ -44,7 +44,7 @@ lumi open team/meetings/agenda          <span class="c"># opens in the Mac app, 
 
 <h2>First run</h2>
 <ol>
-  <li>Web and Mac ask <em>“How do you like to write?”</em>: <strong>Vim</strong> (default), <strong>Standard keyboard</strong> or <strong>Teach me</strong>. You can change it in Settings → Keyboard. The terminal is vim only.</li>
+  <li>On the web and the Mac vim keys are on by default; turn them off in Settings → Vim → <strong>Vim keybindings</strong>. The terminal is vim only.</li>
   <li>Create a local book (a folder) or sign in to a server with an invite link.</li>
   <li>Press <kbd>-</kbd> to open the explorer and <kbd>Space</kbd> <kbd>Space</kbd> for commands. <kbd>?</kbd> shows every key.</li>
 </ol>
