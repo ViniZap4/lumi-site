@@ -2,7 +2,7 @@
 // each release: `gh release view -R ViniZap4/lumi`.
 import type { Locale } from '../i18n/locales.ts';
 
-const tag = 'v0.4.4';
+const tag = 'v0.4.5';
 const base = `https://github.com/ViniZap4/lumi/releases/download/${tag}/`;
 
 export interface Asset {
