@@ -2,7 +2,7 @@
 // each release: `gh release view -R ViniZap4/lumi`.
 import type { Locale } from '../i18n/locales.ts';
 
-const tag = 'v0.4.9';
+const tag = 'v0.4.10';
 const base = `https://github.com/ViniZap4/lumi/releases/download/${tag}/`;
 
 export interface Asset {
@@ -24,9 +24,9 @@ export const release = {
     {
       os: 'macOS',
       what: {
-        'pt-BR': 'App universal (Apple Silicon + Intel), macOS 14+',
-        en: 'Universal app (Apple Silicon + Intel), macOS 14+',
-        es: 'App universal (Apple Silicon + Intel), macOS 14+',
+        'pt-BR': 'App universal (Apple Silicon + Intel), macOS 26+',
+        en: 'Universal app (Apple Silicon + Intel), macOS 26+',
+        es: 'App universal (Apple Silicon + Intel), macOS 26+',
       },
       file: `Lumi_${tag}_macos_universal.dmg`,
     },

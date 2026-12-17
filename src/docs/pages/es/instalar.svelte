@@ -11,7 +11,7 @@
 
 <h2>Mac</h2>
 <ol>
-  <li>Descarga <a href={release.url(release.assets[0].file)}><code>{release.assets[0].file}</code></a> (universal: Apple Silicon e Intel, macOS 14 o más reciente).</li>
+  <li>Descarga <a href={release.url(release.assets[0].file)}><code>{release.assets[0].file}</code></a> (universal: Apple Silicon y Intel, macOS 26 o más reciente).</li>
   <li>Arrastra Lumi a Aplicaciones.</li>
   <li>La app está firmada ad hoc y <strong>no está notarizada</strong>. La primera vez, haz clic derecho y elige Abrir, o ejecuta:</li>
 </ol>

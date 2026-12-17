@@ -11,7 +11,7 @@
 
 <h2>Mac</h2>
 <ol>
-  <li>Download <a href={release.url(release.assets[0].file)}><code>{release.assets[0].file}</code></a> (universal: Apple Silicon and Intel, macOS 14 or newer).</li>
+  <li>Download <a href={release.url(release.assets[0].file)}><code>{release.assets[0].file}</code></a> (universal: Apple Silicon and Intel, macOS 26 or newer).</li>
   <li>Drag Lumi to Applications.</li>
   <li>The app is ad hoc signed and <strong>not notarized</strong>. The first time, right-click it and choose Open, or run:</li>
 </ol>

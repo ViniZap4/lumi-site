@@ -11,7 +11,7 @@
 
 <h2>Mac</h2>
 <ol>
-  <li>Baixe <a href={release.url(release.assets[0].file)}><code>{release.assets[0].file}</code></a> (universal: Apple Silicon e Intel, macOS 14 ou mais novo).</li>
+  <li>Baixe <a href={release.url(release.assets[0].file)}><code>{release.assets[0].file}</code></a> (universal: Apple Silicon e Intel, macOS 26 ou mais novo).</li>
   <li>Arraste o Lumi para Aplicativos.</li>
   <li>O app é assinado ad hoc e <strong>não é notarizado</strong>. Na primeira vez, clique com o botão direito e escolha Abrir, ou rode:</li>
 </ol>

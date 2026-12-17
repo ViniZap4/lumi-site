@@ -21,7 +21,7 @@ lumi-server admin list</pre>
 <ul>
   <li>SvelteKit en modo BFF: la credencial queda solo en el proceso del panel; el navegador recibe una cookie <code>__Host-lumi_admin</code> (HttpOnly, SameSite=Strict, hasta 12 h). Reiniciar el panel cierra la sesión de todos.</li>
   <li>CSP con nonce y verificación de Origin en todo cambio.</li>
-  <li>Páginas: resumen, usuarios, sesiones, tokens, libros, invitaciones, federaciones y auditoría (exporta CSV). Atajos <kbd>g</kbd> + letra.</li>
+  <li>Páginas: resumen, usuarios, sesiones, tokens, libros, invitaciones, federaciones y auditoría (exporta CSV); con organización, también organización, grupos y la matriz de acceso (quién llega a qué libro, y por dónde). Atajos <kbd>g</kbd> + letra.</li>
 </ul>
 
 <h2>CLI</h2>
@@ -33,11 +33,15 @@ lumi-server admin list</pre>
     <tr><td><code>user list|show|create|password</code></td><td class="wrap">usuarios</td></tr>
     <tr><td><code>user disable|enable|unlock</code></td><td class="wrap">deshabilitar, habilitar, desbloquear</td></tr>
     <tr><td><code>user delete &lt;u&gt;</code></td><td class="wrap">borrado (LGPD); <code>--delete-owned-vaults</code> se lleva los libros</td></tr>
+    <tr><td><code>user mfa-reset &lt;u&gt;</code></td><td class="wrap">quita todos los segundos factores (emergencia) y cierra las sesiones de la persona</td></tr>
     <tr><td><code>session list|revoke</code></td><td class="wrap">sesiones</td></tr>
     <tr><td><code>vault list|show|delete</code></td><td class="wrap">libros</td></tr>
     <tr><td><code>federation list|status|pause|resume|revoke</code></td><td class="wrap">enlaces de federación</td></tr>
     <tr><td><code>mirror list|status|resync|pause|resume</code></td><td class="wrap">espejos; <code>mirror promote &lt;libro&gt; --confirm</code></td></tr>
     <tr><td><code>publish enable|disable|list</code></td><td class="wrap">publicación (necesita <code>LUMI_PUBLISH_ENABLED=true</code>)</td></tr>
+    <tr><td><code>org create|show</code></td><td class="wrap">la organización (<a href="/es/docs/empresas">Organizaciones y acceso</a>)</td></tr>
+    <tr><td><code>policy show|set</code></td><td class="wrap"><code>password_login enabled|admin_only|disabled</code>, <code>sso_session_ttl</code></td></tr>
+    <tr><td><code>secrets rotate</code></td><td class="wrap">vuelve a sellar los secretos con una nueva <code>LUMI_SECRET_KEY</code></td></tr>
     <tr><td><code>audit [--limit] [--user] [--vault]</code></td><td class="wrap">auditoría</td></tr>
     <tr><td><code>migrate up|down N|status</code></td><td class="wrap">migraciones</td></tr>
   </tbody>

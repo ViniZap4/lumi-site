@@ -39,6 +39,9 @@ docker compose up -d
 </Figure>
 <p>The monorepo's <code>deploy/compose.prod.yaml</code> is the template: Postgres on an internal network, migrations in a run-once service, read-only containers with no capabilities, and the web, API and admin panel each behind a Tailscale sidecar with HTTPS on 443. See <a href="/en/docs/producao">Production and backups</a>.</p>
 
+<h2>For an organization</h2>
+<p>Groups, SSO, a second factor and restricted folders are optional and need a few more settings (<code>LUMI_SECRET_KEY</code>, <code>lumi-server org create</code>, the provider callback). See <a href="/en/docs/empresas">Organizations and access</a>.</p>
+
 <h2>Without Docker</h2>
 <pre>cd server
 make libyrs                 <span class="c"># builds yrs (needs Rust)</span>

@@ -17,7 +17,7 @@ import es from '../src/i18n/catalogs/es.ts';
 import type { Messages } from '../src/i18n/types.ts';
 
 const catalogs: Record<Locale, Messages> = { 'pt-BR': ptBR, en, es };
-const LASTMOD = '2026-12-04';
+const LASTMOD = '2026-12-17';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

@@ -13,7 +13,7 @@
     ['Contas e privacidade', [
       ['LUMI_REGISTRATION', 'invite-only', 'invite-only ou open'],
       ['LUMI_ADMIN_USERNAME / _PASSWORD', 'vazio', 'admin do primeiro boot; as duas juntas, depois remova'],
-      ['LUMI_AUDIT_RETENTION_DAYS', '90', 'retenção da auditoria (LGPD), mínimo 1'],
+      ['LUMI_AUDIT_RETENTION_DAYS', '90', 'retenção da auditoria (LGPD), mínimo 1; com organização, vale o ajuste dela'],
       ['LUMI_TOS_VERSION / LUMI_PRIVACY_VERSION', 'vazio', 'com as duas, o cadastro registra o consentimento'],
     ]],
     ['Banco e limites', [
@@ -26,6 +26,14 @@
     ['Admin', [
       ['LUMI_ADMIN_ADDR', 'vazio = desligado', 'host:porta da API de admin; diferente da pública'],
       ['LUMI_ADMIN_TRUSTED_PROXIES', 'vazio', 'IPs/CIDRs cujo X-Forwarded-For vale, só no admin'],
+    ]],
+    ['Organizações, SSO e MFA (opcional)', [
+      ['LUMI_SECRET_KEY / _FILE', 'vazio', 'base64 de 32 bytes; sela as sementes TOTP e os segredos dos provedores; sem ela o cadastro de TOTP é recusado'],
+      ['LUMI_SECRET_KEY_PREVIOUS', 'vazio', 'a chave antiga durante uma rotação (lumi-server secrets rotate)'],
+      ['LUMI_MFA_POLICY', 'optional com organização, off sem', 'off, optional, required ou required_for_admins'],
+      ['LUMI_AUDIT_PRUNE', 'desligado', 'on apaga, toda noite, a auditoria além da retenção; sem isso nada é apagado'],
+      ['LUMI_TRUSTED_PROXIES', 'vazio', 'IPs/CIDRs cujo X-Forwarded-For dá o endereço do cliente para SSO, login por dispositivo e limites de taxa'],
+      ['LUMI_SSO_ALLOWED_CIDRS', 'vazio', 'redes privadas que o servidor pode alcançar para um provedor de identidade próprio'],
     ]],
     ['Federação, espelhos e publicação', [
       ['LUMI_FEDERATION_OPERATORS', '= LUMI_ADMIN_USERNAME', 'quem pode entrar em livros de outros servidores (CSV)'],

@@ -13,7 +13,7 @@
     ['Accounts and privacy', [
       ['LUMI_REGISTRATION', 'invite-only', 'invite-only or open'],
       ['LUMI_ADMIN_USERNAME / _PASSWORD', 'empty', 'first-boot admin; set both, then remove them'],
-      ['LUMI_AUDIT_RETENTION_DAYS', '90', 'audit retention (LGPD), minimum 1'],
+      ['LUMI_AUDIT_RETENTION_DAYS', '90', 'audit retention (LGPD), minimum 1; with an organization, its own setting wins'],
       ['LUMI_TOS_VERSION / LUMI_PRIVACY_VERSION', 'empty', 'with both set, sign-up records consent'],
     ]],
     ['Database and limits', [
@@ -26,6 +26,14 @@
     ['Admin', [
       ['LUMI_ADMIN_ADDR', 'empty = off', 'host:port of the admin API; different from the public one'],
       ['LUMI_ADMIN_TRUSTED_PROXIES', 'empty', 'IPs/CIDRs whose X-Forwarded-For is trusted, admin only'],
+    ]],
+    ['Organizations, SSO and MFA (optional)', [
+      ['LUMI_SECRET_KEY / _FILE', 'empty', 'base64 of 32 bytes; seals TOTP seeds and provider secrets; without it TOTP enrolment is refused'],
+      ['LUMI_SECRET_KEY_PREVIOUS', 'empty', 'the old key during a rotation (lumi-server secrets rotate)'],
+      ['LUMI_MFA_POLICY', 'optional with an organization, off without', 'off, optional, required or required_for_admins'],
+      ['LUMI_AUDIT_PRUNE', 'off', 'on deletes audit rows past the retention, nightly; otherwise nothing is deleted'],
+      ['LUMI_TRUSTED_PROXIES', 'empty', 'IPs/CIDRs whose X-Forwarded-For gives the client address for SSO, the device flow and rate limits'],
+      ['LUMI_SSO_ALLOWED_CIDRS', 'empty', 'private networks the server may reach for a self-hosted identity provider'],
     ]],
     ['Federation, mirrors and publishing', [
       ['LUMI_FEDERATION_OPERATORS', '= LUMI_ADMIN_USERNAME', 'who can join books from other servers (CSV)'],
