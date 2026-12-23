@@ -9,17 +9,19 @@
     <tr><td><code>apple-client/</code></td><td><a href="https://github.com/ViniZap4/lumi-apple">lumi-apple</a></td><td class="wrap">SwiftUI, Swift 6, yswift</td></tr>
     <tr><td><code>tui-client/</code></td><td><a href="https://github.com/ViniZap4/lumi-tui">lumi-tui</a></td><td class="wrap">Go, Bubbletea</td></tr>
     <tr><td><code>spec/</code></td><td><a href="https://github.com/ViniZap4/lumi-spec">lumi-spec</a></td><td class="wrap">conformance vectors, operations registry, reference planners</td></tr>
-    <tr><td><code>site/</code></td><td><a href="https://github.com/ViniZap4/lumi-site">lumi-site</a></td><td class="wrap">this site: Svelte 5, Tailwind 4</td></tr>
+    <tr><td><code>site/</code></td><td><a href="https://github.com/ViniZap4/lumi-site">lumi-site</a></td><td class="wrap">this site: Svelte 5 and Vite, no CSS framework</td></tr>
   </tbody>
 </table></div>
 
 <pre>git clone --recurse-submodules https://github.com/ViniZap4/lumi.git
 git submodule update --init --recursive   <span class="c"># if you cloned without them</span></pre>
 
+<p>A native app for Linux and Windows, in Rust, is in development and not released yet.</p>
+
 <h2>Running each part</h2>
 <pre><span class="c"># server</span>
 cd server && make libyrs && docker compose up -d postgres && make migrate && make run
-GOTOOLCHAIN=go1.26.11 go test ./...
+GOTOOLCHAIN=go1.26.12 go test ./...
 make test-integration                     <span class="c"># federation between two servers, needs Docker</span>
 
 <span class="c"># web and panel</span>

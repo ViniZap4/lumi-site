@@ -43,4 +43,4 @@ tags: [meeting]
 <p>Up to 50 rules and a single <code>promote_target</code>, the default folder promoted tasks go to.</p>
 
 <h2>Task → note</h2>
-<p><code>task.promote</code> creates a note from a task: the dates and tags go into the frontmatter, the nested lines become the body, and the task becomes <code>- [ ] [[note]] … ^id</code>, keeping every token so it stays on the agenda.</p>
+<p><code>task.promote</code> creates a note from a task: the dates and tags go into the frontmatter, the nested lines become the body, and the task becomes <code>- [ ] [note](note.md) … ^id</code>, keeping every token so it stays on the agenda.</p>

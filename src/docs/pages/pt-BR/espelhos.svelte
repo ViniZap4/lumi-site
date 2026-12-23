@@ -1,12 +1,20 @@
-<h1 id="doc-title" tabindex="-1">Espelhos e publicação</h1>
+<h1 id="doc-title" tabindex="-1">Federação e publicação</h1>
 <p class="lede">Servidores lumi se federam. Além da réplica nos dois sentidos, um livro pode ter um <strong>espelho</strong>: uma cópia somente leitura noutro servidor, que recebe tudo de casa e nunca devolve nada. Um espelho pode <strong>publicar</strong> o livro para leitura anônima.</p>
 
 <h2>Federação</h2>
 <ul>
   <li>Cada servidor tem um par de chaves Ed25519. Um link de federação liga o mesmo livro (mesmo UUID) em dois servidores: um é a <em>casa</em>, o outro segue.</li>
-  <li>A casa cria um convite de uso único (7 dias); do outro lado, só um operador (<code>LUMI_FEDERATION_OPERATORS</code>) aceita.</li>
+  <li>A casa cria um convite de uso único (7 dias por padrão, no máximo 30); do outro lado, só um operador (<code>LUMI_FEDERATION_OPERATORS</code>) aceita.</li>
   <li>A casa aplica um teto de permissões por link a tudo que o outro servidor manda. Frames recusados são descartados e auditados.</li>
   <li>Só a casa semeia o texto; quem segue adota o <code>crdt_epoch</code> da casa.</li>
+  <li><strong>Anexos</strong> citados pelas notas viajam junto, na réplica e no espelho, com conferência na chegada e retomada se a rede cair. Os dois servidores precisam desta versão. Dá para desligar em cada vínculo. Um arquivo anexado do lado de quem segue ainda não volta para a casa.</li>
+</ul>
+
+<h3>Servidores confiáveis</h3>
+<ul>
+  <li>Dois admins podem declarar que seus servidores confiam um no outro. Cada lado confere a impressão digital da chave do outro por fora do lumi, como numa ligação.</li>
+  <li>A partir daí, grupos e pastas restritas valem entre os dois. Notas restritas só vão para servidores que entendem e respeitam as regras de pasta.</li>
+  <li>A troca de chave é assinada, e revogar a confiança corta o acesso. No painel: Servidor → Servidores confiáveis.</li>
 </ul>
 
 <h2>Espelhos (somente leitura)</h2>

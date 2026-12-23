@@ -1,5 +1,5 @@
 <h1 id="doc-title" tabindex="-1">Markdown (LFM)</h1>
-<p class="lede">lumi pins one dialect, <strong>LFM 1.3</strong>: CommonMark 0.31.2, plus the GFM extensions (tables, tasks, strikethrough, autolinks), plus Obsidian's conventions. Every renderer (web, Mac, terminal) maps to the same tree and passes the same test vectors.</p>
+<p class="lede">lumi pins one dialect, <strong>LFM 1.4</strong>: CommonMark 0.31.2, plus the GFM extensions (tables, tasks, strikethrough, autolinks), plus Obsidian's conventions. Every renderer (web, Mac, terminal) maps to the same tree and passes the same test vectors.</p>
 
 <h2>Frontmatter</h2>
 <pre>---
@@ -42,7 +42,7 @@ tags:
 </table></div>
 
 <h3>Callouts</h3>
-<p>Eleven kinds: <code>note abstract info todo tip success question warning danger example quote</code>, with Obsidian's aliases (<code>tldr</code>, <code>hint</code>, <code>check</code>, <code>faq</code>, <code>caution</code>, <code>bug</code>, <code>cite</code>…). Any other kind becomes <code>note</code>. Callouts can nest and sit inside lists.</p>
+<p>Twelve kinds: <code>note abstract info todo tip success question warning danger example quote comment</code>, with Obsidian's aliases (<code>tldr</code>, <code>hint</code>, <code>check</code>, <code>faq</code>, <code>caution</code>, <code>bug</code>, <code>cite</code>…). Any other kind becomes <code>note</code>. Callouts can nest and sit inside lists.</p>
 
 <h2>Reserved for later</h2>
 <p>These forms are reserved and today render as text or code:</p>

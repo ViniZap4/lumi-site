@@ -54,7 +54,7 @@ body {
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
-:root[data-theme='light'] { --ink-3: color-mix(in oklch, var(--color-text) 82%, var(--color-background)); --ok: #2e7d32; }
+:root[data-theme='light'] { --ink-3: color-mix(in oklch, var(--color-text) 82%, var(--color-background)); --ok: var(--color-success, #2e7d32); }
 ::selection { background: color-mix(in oklch, var(--color-primary) 32%, transparent); }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
 a { color: var(--accent-ink); text-decoration: none; }

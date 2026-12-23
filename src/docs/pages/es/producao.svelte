@@ -21,6 +21,7 @@
     <tr><td><code>web</code> + <code>ts-web</code></td><td class="wrap">nginx con la web, construida apuntando al host https de la API</td></tr>
     <tr><td><code>admin</code> + <code>ts-admin</code></td><td class="wrap">panel de admin (SvelteKit) que habla con la API de admin</td></tr>
     <tr><td><code>backup</code></td><td class="wrap">bajo demanda (perfil <code>ops</code>)</td></tr>
+    <tr><td><code>vigia</code></td><td class="wrap">el vigilante: revisa que cada servicio siga en la red de su sidecar y lo reconecta si hace falta, por ejemplo después de reiniciar la máquina</td></tr>
   </tbody>
 </table></div>
 <p>Servidor, web y panel corren con sistema de archivos de solo lectura, <code>cap_drop: ALL</code> y <code>no-new-privileges</code>.</p>
@@ -43,11 +44,14 @@ curl https://&lt;api&gt;/readyz       <span class="c"># también prueba la base 
 <h2>Respaldos</h2>
 <pre>docker compose -f deploy/compose.prod.yaml run --rm backup</pre>
 <p>Guarda un <code>pg_dump -Fc</code> de la base de datos y un <code>tar.gz</code> de los libros en <code>/backups</code>, y conserva los 7 más recientes de cada uno. Los libros entran porque el markdown en el disco es la fuente de verdad.</p>
+<div class="callout warning"><span class="t">Guarda la clave aparte</span>Un respaldo completo tiene tres partes: la base, los libros y la <code>LUMI_SECRET_KEY</code>. El comando de arriba no copia la clave. Sin ella, los secretos de los proveedores y el segundo factor no se abren después de restaurar. Guárdala en otro lugar, nunca junto al dump.</div>
+
 <h3>Restaurar</h3>
-<pre>docker compose -f deploy/compose.prod.yaml stop server
+<pre>docker compose -f deploy/compose.prod.yaml stop vigia server
 docker compose -f deploy/compose.prod.yaml --profile ops run --rm --entrypoint sh backup -c \
   'pg_restore -h postgres -U lumi -d lumi --clean --if-exists /backups/db-&lt;fecha&gt;.dump'
 docker run --rm -v lumi-prod_vaults:/vaults -v lumi-prod_backups:/backups:ro alpine \
   sh -c 'tar -C /vaults -xzf /backups/vaults-&lt;fecha&gt;.tar.gz'
 <span class="c"># después vuelve a arrancar</span></pre>
 <p>Las migraciones nunca se revierten solas. Para comprobar: <code>lumi-server migrate status</code>.</p>
+<p>Ensaya la restauración de vez en cuando. Antes de actualizar, haz un respaldo: para volver a una versión anterior, es lo que restauras.</p>

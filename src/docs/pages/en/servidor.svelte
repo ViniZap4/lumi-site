@@ -29,9 +29,14 @@ docker compose up -d
   <li>With <code>LUMI_ADMIN_USERNAME</code> and <code>LUMI_ADMIN_PASSWORD</code> set and the users table empty, the server creates an administrator account. This happens only once.</li>
   <li>Sign in with that account and create a book.</li>
   <li>Remove both variables from the environment and start it again.</li>
-  <li>Everyone else joins through an <strong>invite link</strong> (<code>LUMI_REGISTRATION=invite-only</code>, the default). The link uses <code>LUMI_PUBLIC_BASE_URL</code>.</li>
+  <li>Everyone else joins through an <strong>invite link</strong> (the default). To open or close sign-up later, use the <a href="/en/docs/admin">panel</a>. The link uses <code>LUMI_PUBLIC_BASE_URL</code>.</li>
 </ol>
 <p>Usernames are 3 to 32 characters of <code>[a-z0-9_-]</code>; passwords are 8 to 72 bytes and can't be digits only.</p>
+
+<h2>Fixing the address on the web</h2>
+<p>If your web client serves a single server, build it with <code>LUMI_SERVER_LOCKED=true</code>. People never see or type an address: they only sign in. Several accounts on that server are fine, and links to other servers open nothing. It is off by default.</p>
+<pre>LUMI_SERVER_URL=https://lumi-api.example LUMI_SERVER_LOCKED=true docker compose build web</pre>
+<p>The build fails if the URL is missing, invalid or points to localhost.</p>
 
 <h2>In production</h2>
 <Figure caption="The production compose: no ports on the host; each public service behind a Tailscale sidecar.">
@@ -40,7 +45,7 @@ docker compose up -d
 <p>The monorepo's <code>deploy/compose.prod.yaml</code> is the template: Postgres on an internal network, migrations in a run-once service, read-only containers with no capabilities, and the web, API and admin panel each behind a Tailscale sidecar with HTTPS on 443. See <a href="/en/docs/producao">Production and backups</a>.</p>
 
 <h2>For an organization</h2>
-<p>Groups, SSO, a second factor and restricted folders are optional and need a few more settings (<code>LUMI_SECRET_KEY</code>, <code>lumi-server org create</code>, the provider callback). See <a href="/en/docs/empresas">Organizations and access</a>.</p>
+<p>Groups, SSO, a second factor and restricted folders are optional and need a few more settings (<code>LUMI_SECRET_KEY</code>, <code>lumi-server org create</code>, the provider callback). With Compose, <a href="/en/docs/configuracao">add each variable to the <code>server</code> service</a>. The step by step, in Portuguese, is <a href="https://github.com/ViniZap4/lumi/blob/main/deploy/ORGANIZACAO.md" rel="noopener"><code>deploy/ORGANIZACAO.md</code></a>. See also <a href="/en/docs/empresas">Organizations and access</a>.</p>
 
 <h2>Without Docker</h2>
 <pre>cd server

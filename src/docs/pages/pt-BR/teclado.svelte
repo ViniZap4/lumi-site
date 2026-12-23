@@ -35,6 +35,8 @@
   ['g 1 … g 9', 'ir ao livro n', '⌃⌘1… na web e no Mac'],
   ['g s', 'sincronização e atividade'],
   ['Space g h', 'Início'],
+  ['Space u', 'trocar de conta', 'só na web'],
+  ['Space b', 'configurações do livro', 'só na web'],
   ['Space z', 'modo zen'],
   ['Space f f / f g / f b / f t', 'achar nota / texto / livro / tag'],
   ['Space n n / n c / n k', 'nota / canvas / quadro novos'],
@@ -45,7 +47,7 @@
 ]} />
 
 <h2>Editor</h2>
-<p>O editor é vim (CodeMirror na web, um motor nativo no Mac com registros, macros, repetição com <kbd>.</kbd>, objetos de texto e um subconjunto seguro do <code>.vimrc</code>). No terminal, o seu <code>$EDITOR</code>. Teclas do lumi dentro do editor:</p>
+<p>O editor é vim (CodeMirror na web, um motor nativo no Mac com registros, macros, repetição com <kbd>.</kbd>, objetos de texto e um subconjunto seguro do <code>.vimrc</code>). O terminal também tem um editor vim próprio, e pode usar o seu <code>$EDITOR</code>. Teclas do lumi dentro do editor:</p>
 <KeyTable rows={[
   ['K', 'prévia do link'],
   ['g f', 'seguir o link'],
@@ -72,6 +74,9 @@
   ['H / L', 'nota anterior / seguinte', 'web e Mac'],
   ['q', 'fechar o painel'],
 ]} />
+
+<h3>Ler com foco</h3>
+<p>Na web, <kbd>Space</kbd> <kbd>v</kbd> <kbd>r</kbd> lê a nota no seu ritmo, com um trecho aceso por vez. <kbd>Space</kbd> pausa, <kbd>j</kbd>/<kbd>k</kbd> passam de frase, <kbd>+</kbd>/<kbd>-</kbd> mudam a velocidade e <kbd>Esc</kbd> sai.</p>
 
 <h2>Exceções deliberadas</h2>
 <ul>

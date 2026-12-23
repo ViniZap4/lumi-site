@@ -92,7 +92,7 @@ tags:
 
 <span class="k">- [x]</span> {D.taskDone}
 <span class="k">- [ ]</span> {D.taskOpen} <span class="k">📅 2026-12-10</span>
-- {D.see} <span class="k">[[{D.linkTarget}]]</span></pre>
+- {D.see} <span class="k">[{D.linkTarget}](&lt;{D.linkTarget}.md&gt;)</span></pre>
             {/if}
           </div>
         {/key}
@@ -216,6 +216,9 @@ tags:
     <div class="wrap">
       <p class="eyebrow">{L.dl.eyebrow}</p>
       <h2>lumi {release.tag}</h2>
+      {#if release.prerelease}
+        <p class="ver"><span class="pill soon">{L.dl.test}</span> <a href={release.stable.page} rel="noopener">{@html L.dl.stable(release.stable.tag)}</a></p>
+      {/if}
       <p class="lede narrow">{@html L.dl.lede(releaseDate(i18n.locale), release.url(release.sums))} {@html L.dl.appsLang}</p>
       <div class="dl">
         {#each release.assets as a (a.file)}
@@ -230,6 +233,7 @@ tags:
         <span class="t">{L.dl.macWarnTitle}</span>
         {L.dl.macWarn} <code>xattr -dr com.apple.quarantine /Applications/Lumi.app</code>.
       </div>
+      <p class="note wide">{L.dl.desktop}</p>
       <p class="rel"><a href={release.page}>{L.dl.notes}</a> · <a href="https://github.com/ViniZap4/lumi/releases">{L.dl.all}</a> · <a href={href('/docs/instalar')}>{L.dl.guide}</a></p>
     </div>
   </section>
@@ -275,7 +279,7 @@ tags:
   }
   @keyframes bloom { to { transform: scale(1.06); opacity: 0.75; } }
   :global(:root[data-hidden='1']) .glow { animation-play-state: paused; }
-  .hero-in { position: relative; display: grid; gap: 40px; align-items: center; }
+  .hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
   @media (min-width: 960px) { .hero-in { grid-template-columns: 1fr 1.05fr; gap: 48px; } .hero { padding: 88px 0 104px; } }
   .badge { display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--hairline); font-size: 12.5px; color: var(--ink-2); }
   .badge .dot { width: 6px; height: 6px; border-radius: 99px; background: var(--ok); }
@@ -286,6 +290,8 @@ tags:
   .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
   .note { margin-top: 14px; font-size: 13px; color: var(--ink-3); max-width: 52ch; }
   .note :global(a) { color: var(--ink-2); }
+  .note.wide { max-width: 72ch; }
+  .ver { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 14px; font-size: 14.5px; }
 
   /* disk */
   .seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface-sunk); margin-bottom: 12px; }

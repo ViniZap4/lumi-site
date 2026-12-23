@@ -43,4 +43,4 @@ tags: [reunião]
 <p>Até 50 regras e um único <code>promote_target</code>, a pasta padrão para onde tarefas promovidas vão.</p>
 
 <h2>Tarefa → nota</h2>
-<p><code>task.promote</code> cria uma nota a partir de uma tarefa: as datas e tags vão para o frontmatter, as linhas aninhadas viram o corpo, e a tarefa vira <code>- [ ] [[nota]] … ^id</code>, mantendo todos os tokens para continuar na agenda.</p>
+<p><code>task.promote</code> cria uma nota a partir de uma tarefa: as datas e tags vão para o frontmatter, as linhas aninhadas viram o corpo, e a tarefa vira <code>- [ ] [nota](nota.md) … ^id</code>, mantendo todos os tokens para continuar na agenda.</p>

@@ -1,5 +1,5 @@
 <h1 id="doc-title" tabindex="-1">Markdown (LFM)</h1>
-<p class="lede">O lumi fixa um dialeto, o <strong>LFM 1.3</strong>: CommonMark 0.31.2, mais as extensões do GFM (tabelas, tarefas, tachado, autolinks), mais as convenções do Obsidian. Todo renderizador (web, Mac, terminal) mapeia para a mesma árvore e passa nos mesmos vetores de teste.</p>
+<p class="lede">O lumi fixa um dialeto, o <strong>LFM 1.4</strong>: CommonMark 0.31.2, mais as extensões do GFM (tabelas, tarefas, tachado, autolinks), mais as convenções do Obsidian. Todo renderizador (web, Mac, terminal) mapeia para a mesma árvore e passa nos mesmos vetores de teste.</p>
 
 <h2>Frontmatter</h2>
 <pre>---
@@ -42,7 +42,7 @@ tags:
 </table></div>
 
 <h3>Callouts</h3>
-<p>Onze tipos: <code>note abstract info todo tip success question warning danger example quote</code>, com apelidos do Obsidian (<code>tldr</code>, <code>hint</code>, <code>check</code>, <code>faq</code>, <code>caution</code>, <code>bug</code>, <code>cite</code>…). Qualquer outro tipo vira <code>note</code>. Callouts podem se aninhar e ficar dentro de listas.</p>
+<p>Doze tipos: <code>note abstract info todo tip success question warning danger example quote comment</code>, com apelidos do Obsidian (<code>tldr</code>, <code>hint</code>, <code>check</code>, <code>faq</code>, <code>caution</code>, <code>bug</code>, <code>cite</code>…). Qualquer outro tipo vira <code>note</code>. Callouts podem se aninhar e ficar dentro de listas.</p>
 
 <h2>Reservado para depois</h2>
 <p>Estas formas estão reservadas e hoje aparecem como texto ou código:</p>

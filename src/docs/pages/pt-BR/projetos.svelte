@@ -3,21 +3,27 @@
 </script>
 
 <h1 id="doc-title" tabindex="-1">Projetos e tarefas</h1>
-<p class="lede">Um projeto é uma pasta de notas comuns. O lumi lê o frontmatter e os quadros e calcula o resto (progresso, velocidade, saúde) sem nunca gravar números no disco.</p>
+<p class="lede">Projetos, issues, ciclos e releases são notas comuns com frontmatter. O lumi lê essas notas e calcula o resto (progresso, velocidade, atraso) sem gravar números no disco.</p>
 
 <h2>No disco</h2>
-<pre>Lançamento/
-  project.md               <span class="c">lumi: project · key · status · owner · cadence · workflow</span>
-  backlog.md               <span class="c">quadro: Ideias | Pronto | Refinar</span>
-  sprints/2026-S49.md      <span class="c">quadro · lumi: sprint · start · end · goal · capacity</span>
-  milestones/v1.md         <span class="c">lumi: milestone · due · status</span>
-  epicos/Editor offline.md <span class="c">lumi: epic · milestone · start · target · color</span>
-  notas/LAN-12 Anúncio.md  <span class="c">lumi: issue · status · assignee · est · due · priority</span></pre>
+<pre>Projetos/Lançamento.md                 <span class="c">lumi: project</span>
+Issues/2026/12/LAN-12 Anúncio.md       <span class="c">lumi: issue · key · type · status · projects · parent · cycle · release · due</span>
+Ciclos/Ciclo 50.md                     <span class="c">lumi: cycle</span>
+Releases/v1.md                         <span class="c">lumi: release</span></pre>
 <ul>
-  <li>Sprints se chamam <code>AAAA-S&lt;semana ISO&gt;</code> e duram o <code>cadence</code> (padrão <code>2w</code>). As colunas vêm do <code>workflow</code>, ou <code>A fazer | Fazendo | Revisão | Feito</code>.</li>
-  <li>Num quadro de projeto, cada cartão é uma issue; mover o cartão muda o status da issue.</li>
-  <li>Velocidade: a média do que foi entregue nas últimas 3 sprints fechadas. Saúde: no ritmo, em risco ou atrasado.</li>
+  <li>Quem manda é a chave <code>lumi:</code>, não a pasta. O explorador esconde Issues, Ciclos e Releases por padrão.</li>
+  <li>Uma issue pode estar em vários projetos. Projetos, pai, ciclo e release são caminhos relativos ao livro, nunca wikilinks.</li>
+  <li>Tipos: <code>epic</code>, <code>feature</code>, <code>task</code>, <code>bug</code>, <code>chore</code>. Status: Backlog, A fazer, Fazendo, Revisão, Feito, Cancelado. O livro pode mudar as duas listas.</li>
+  <li>A chave (<code>LAN-12</code>) nunca muda nem volta a ser usada. Mudar o título não renomeia o arquivo.</li>
 </ul>
+
+<h3>Livros no modelo antigo</h3>
+<p>Livros criados antes usam o modelo 1: uma pasta por projeto, com <code>project.md</code>, <code>backlog.md</code>, sprints e marcos. Eles continuam funcionando. Para passar ao modelo novo, veja antes o que muda:</p>
+<pre>lumi project migrate equipe --dry-run     <span class="c"># o que muda, sem gravar</span>
+lumi project migrate equipe --project P   <span class="c"># converte as issues, um projeto por vez</span>
+lumi project migrate equipe --finish      <span class="c"># muda o livro para o modelo novo</span>
+lumi project migrate equipe --revert      <span class="c"># só em livro local, por até 30 dias</span></pre>
+<p>Num livro local, sem <code>--project</code>, o segundo comando converte todos os projetos. Num livro ligado a um servidor, passe um projeto de cada vez; para desfazer, use <code>lumi undo &lt;id&gt;</code> em cada alteração da migração (<code>lumi changes equipe</code> mostra os ids).</p>
 
 <h2>A visão de projeto</h2>
 <p>Num livro no modelo de projetos v2, abrir um projeto mostra uma barra com seis vistas, no próprio painel, sem modal. Os dígitos trocam na hora, de qualquer vista; o projeto abre no Quadro. O filtro, a issue do cursor e o painel aberto continuam iguais ao trocar de vista.</p>
@@ -25,18 +31,37 @@
   ['1', 'Quadro: uma coluna por passo do fluxo'],
   ['2', 'Lista: linhas agrupadas por status, dobráveis'],
   ['3', 'Árvore: a hierarquia de pais, com progresso'],
-  ['4', 'Ciclo', 'por enquanto mostra “em breve”'],
+  ['4', 'Ciclo: o Backlog ao lado do ciclo, com capacidade e burndown'],
   ['5', 'Roadmap: releases, ciclos, épicos e issues com data numa linha do tempo'],
-  ['6', 'Relatórios', 'por enquanto mostra “em breve”'],
+  ['6', 'Relatórios: burndown, velocidade, fluxo e contagens'],
   ['v', 'o seletor de vistas, com a Visão geral como sétima linha'],
   ['] v / [ v', 'vista seguinte / anterior'],
   ['Esc', 'primeiro limpa a seleção, depois fecha o painel'],
 ]} />
 <p>De qualquer lugar do livro, <kbd>Space</kbd> <kbd>P</kbd> + uma letra abre o projeto numa vista: <kbd>k</kbd> Quadro, <kbd>l</kbd> Lista, <kbd>t</kbd> Árvore, <kbd>c</kbd> Ciclo, <kbd>r</kbd> Roadmap, <kbd>g</kbd> Relatórios, <kbd>v</kbd> a visão geral, <kbd>p</kbd> o seletor de projetos; <kbd>Space</kbd> <kbd>P</kbd> <kbd>o</kbd> + a letra faz o mesmo numa divisão vertical. Trocar de vista atualiza a entrada atual do histórico, então <kbd>Ctrl-o</kbd> / <kbd>Ctrl-i</kbd> voltam para a vista e o cursor onde você estava. Livros ainda no modelo v1 mantêm <code>Space P p b l s r i g</code> (Projeto, Backlog, planejar, Sprint, Roadmap, Issues, Relatórios).</p>
 
+<h3>Teclas nas vistas</h3>
+<KeyTable rows={[
+  ['a / A', 'nova issue / sub-issue'],
+  ['/', 'filtrar'],
+  ['s b · s c · s m', 'só o backlog · o ciclo atual · as minhas', 's o abertas, s n sem projeto, s a todas'],
+  ['s g / s s', 'agrupar / guardar o filtro como padrão', 'agrupar só na Lista'],
+  ['m · t · p', 'status · tipo · projetos da issue'],
+  ['c · r', 'ciclo · release da issue'],
+  ['[ c / ] c', 'ciclo anterior / seguinte', 'no Ciclo'],
+  ['L / H', 'planejar no ciclo / devolver ao backlog', 'no Ciclo'],
+  ['C · S · X', 'criar · iniciar · fechar o ciclo', 'no Ciclo'],
+  ['h l / H L', 'mover as datas / só o fim', 'no Roadmap; + e - mudam o zoom, t vai para hoje'],
+  ['h l / t', 'trocar de gráfico / ver como tabela', 'nos Relatórios'],
+]} />
+<p>A linha de captura entende atalhos: <code>!bug Falha ao abrir canvas @ana p1 #sync +Web &gt;LAN-3 ~5</code> define tipo, responsável, prioridade, etiqueta, projeto, pai e estimativa. Fechar um ciclo leva as issues abertas para o próximo ciclo ou para o backlog, e um só desfazer volta tudo.</p>
+
+<h3>Vínculos</h3>
+<p>Uma issue pode apontar para um commit, um pull request, um repositório ou qualquer endereço https. Eles ficam na seção Vínculos do painel e no frontmatter. No terminal: <code>lumi issue link add equipe/LAN-12 https://…</code>. O lumi nunca abre o endereço por conta própria.</p>
+
 <h3>O painel é uma janela</h3>
 <p><kbd>Tab</kbd> abre a issue do cursor num painel lateral e passa o foco para ele; <kbd>Tab</kbd> de novo volta ao corpo com o painel ainda aberto. O painel conta como a janela do lado dele: <kbd>Ctrl-w</kbd> <kbd>h</kbd>/<kbd>j</kbd>/<kbd>k</kbd>/<kbd>l</kbd> e <kbd>Ctrl-h</kbd>/<kbd>j</kbd>/<kbd>k</kbd>/<kbd>l</kbd> passam entre o corpo, o painel e o painel vizinho, e <kbd>Ctrl-w</kbd> <kbd>z</kbd> põe o painel em tela cheia. Uma tecla que o lado em foco não conhece é recusada ali, nunca repassada ao quadro atrás. <kbd>Enter</kbd> abre a issue em tela cheia no painel.</p>
-<p>Web, Mac e terminal usam as mesmas teclas. A régua de ciclos e as vistas Ciclo e Relatórios chegam numa versão futura.</p>
+<p>Web, Mac e terminal usam as mesmas teclas.</p>
 
 <h2>Status de tarefa</h2>
 <p>Além de <code>[ ]</code> e <code>[x]</code>, cada livro tem um registro de status (Configurações do livro → Tarefas). Clicar no marcador avança no ciclo; <kbd>g</kbd> <kbd>S</kbd>, clique direito ou um toque longo abrem o seletor.</p>

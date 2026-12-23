@@ -21,6 +21,7 @@
     <tr><td><code>web</code> + <code>ts-web</code></td><td class="wrap">nginx serving the web app, built against the API's https host</td></tr>
     <tr><td><code>admin</code> + <code>ts-admin</code></td><td class="wrap">admin panel (SvelteKit) talking to the admin API</td></tr>
     <tr><td><code>backup</code></td><td class="wrap">on demand (<code>ops</code> profile)</td></tr>
+    <tr><td><code>vigia</code></td><td class="wrap">the watcher: checks that each service is still on its sidecar’s network and reconnects it if needed, for example after the machine restarts</td></tr>
   </tbody>
 </table></div>
 <p>Server, web and panel run with a read-only filesystem, <code>cap_drop: ALL</code> and <code>no-new-privileges</code>.</p>
@@ -43,11 +44,14 @@ curl https://&lt;api&gt;/readyz       <span class="c"># also checks the database
 <h2>Backups</h2>
 <pre>docker compose -f deploy/compose.prod.yaml run --rm backup</pre>
 <p>Writes a <code>pg_dump -Fc</code> of the database and a <code>tar.gz</code> of the books to <code>/backups</code>, keeping the 7 newest of each. The books are included because the markdown on disk is the source of truth.</p>
+<div class="callout warning"><span class="t">Keep the key apart</span>A complete backup has three parts: the database, the books and <code>LUMI_SECRET_KEY</code>. The command above does not copy the key. Without it, provider secrets and second factors cannot be opened after a restore. Keep it somewhere else, never next to the dump.</div>
+
 <h3>Restore</h3>
-<pre>docker compose -f deploy/compose.prod.yaml stop server
+<pre>docker compose -f deploy/compose.prod.yaml stop vigia server
 docker compose -f deploy/compose.prod.yaml --profile ops run --rm --entrypoint sh backup -c \
   'pg_restore -h postgres -U lumi -d lumi --clean --if-exists /backups/db-&lt;date&gt;.dump'
 docker run --rm -v lumi-prod_vaults:/vaults -v lumi-prod_backups:/backups:ro alpine \
   sh -c 'tar -C /vaults -xzf /backups/vaults-&lt;date&gt;.tar.gz'
 <span class="c"># then start it again</span></pre>
 <p>Migrations are never rolled back on their own. To check: <code>lumi-server migrate status</code>.</p>
+<p>Rehearse the restore from time to time. Before an update, take a backup: to go back a version, that is what you restore.</p>

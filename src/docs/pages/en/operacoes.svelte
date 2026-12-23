@@ -12,7 +12,7 @@
 
 <h2>The registry</h2>
 <ul>
-  <li><code>ops/registry.json</code> in <code>lumi-spec</code>, version 1.6.0: <strong>64 operations</strong>, 52 writes and 12 reads.</li>
+  <li><code>ops/registry.json</code> in <code>lumi-spec</code>: <strong>92 operations</strong>, 76 writes and 16 reads.</li>
   <li>Each one declares its permissions, whether it is destructive, whether it is idempotent, its scope (note, several notes, book) and its arguments as JSON Schema.</li>
   <li>From it come the MCP tools, the CLI verbs, the palette commands and the TypeScript and Swift types.</li>
   <li>Families: reading, dates, notes, links, tasks, cards, lanes, boards, projects and sprints, canvas, outline (mind map) and templates.</li>

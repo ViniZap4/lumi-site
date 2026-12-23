@@ -9,11 +9,11 @@
   const items: Record<number, { t: string; k?: 'over' | 'rem' | 'rep' }[]> = {
     1: [{ t: C.retro, k: 'rep' }],
     3: [{ t: C.reviewDocs, k: 'over' }],
-    8: [{ t: 'Sprint S50' }],
+    8: [{ t: `${i18n.m.demo.cycle} 50` }],
     10: [{ t: C.announce }, { t: C.remind, k: 'rem' }],
     12: [{ t: C.video }],
     15: [{ t: C.retro, k: 'rep' }],
-    18: [{ t: C.milestone }],
+    18: [{ t: C.release }],
     29: [{ t: C.retro, k: 'rep' }],
   };
   const today = 4;

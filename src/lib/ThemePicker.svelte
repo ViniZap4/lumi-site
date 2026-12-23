@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { i18n } from '../i18n/i18n.svelte.ts';
+  import { i18n, rich } from '../i18n/i18n.svelte.ts';
   import { themes, themeGroups, applyTheme, resolveTheme, saveThemeSettings, type ThemeMode } from './themes.ts';
 
   let {
@@ -11,7 +11,13 @@
   let open = $state(false);
   let btn: HTMLButtonElement | undefined = $state();
   let panel: HTMLDivElement | undefined = $state();
-  const current = $derived(themes[resolveTheme(mode, darkName, lightName)] ?? themes['tokyo-night']);
+  const currentId = $derived(resolveTheme(mode, darkName, lightName));
+  const current = $derived(themes[currentId] ?? themes['tokyo-night']);
+
+  const nameOf = (id: string): string => (i18n.locale === 'pt-BR' ? themes[id].name : themes[id].nameEn);
+  // Like the apps, dark and light are chosen apart: the list shows the kind
+  // in use, and the mode above changes it.
+  const groups = $derived(themeGroups.map((g) => ({ id: g.id, names: g.names.filter((n) => themes[n].isDark === current.isDark) })));
 
   const t9 = $derived(i18n.m.theme);
   const modes = $derived<{ id: ThemeMode; label: string }[]>([
@@ -29,21 +35,13 @@
     persist();
   }
   function pick(name: string) {
-    if (themes[name].isDark) {
-      darkName = name;
-      if (mode === 'light') mode = 'dark';
-    } else {
-      lightName = name;
-      if (mode === 'dark') mode = 'light';
-    }
+    if (themes[name].isDark) darkName = name;
+    else lightName = name;
     persist();
-  }
-  function selected(name: string) {
-    return themes[name].isDark ? name === darkName : name === lightName;
   }
   function toggle() {
     open = !open;
-    if (open) requestAnimationFrame(() => panel?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus());
+    if (open) requestAnimationFrame(() => panel?.querySelector<HTMLElement>('.row[aria-checked="true"]')?.focus());
   }
   function onKey(e: KeyboardEvent) {
     if (!open) return;
@@ -68,9 +66,9 @@
 <svelte:window onkeydown={onKey} onclick={onDocClick} />
 
 <div class="tp">
-  <button bind:this={btn} class="trigger" onclick={toggle} aria-expanded={open} aria-haspopup="true" aria-label={t9.current(current.name)}>
+  <button bind:this={btn} class="trigger" onclick={toggle} aria-expanded={open} aria-haspopup="true" aria-label={t9.current(nameOf(currentId))}>
     <span class="sw" style:background={current.primary}></span>
-    <span class="nm">{current.name}</span>
+    <span class="nm">{nameOf(currentId)}</span>
     <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
   </button>
   {#if open}
@@ -80,24 +78,23 @@
           <button role="radio" aria-checked={mode === m.id} onclick={() => setMode(m.id)}>{m.label}</button>
         {/each}
       </div>
-      {#each themeGroups as g (g.id)}
+      {#each groups as g (g.id)}
         <div class="glabel">{t9[g.id]}</div>
         <div role="radiogroup" aria-label={t9[g.id]}>
           {#each g.names as name (name)}
             {@const t = themes[name]}
-            <button class="row" role="radio" aria-checked={selected(name)} onclick={() => pick(name)}>
+            <button class="row" role="radio" aria-checked={name === currentId} onclick={() => pick(name)}>
               <span class="chips">
                 <span style:background={t.background} style:border-color={t.border}></span>
                 <span style:background={t.primary}></span>
                 <span style:background={t.secondary}></span>
               </span>
-              <span>{t.name}</span>
-              <span class="kind">{(t.isDark ? t9.dark : t9.light).toLowerCase()}</span>
+              <span>{nameOf(name)}</span>
             </button>
           {/each}
         </div>
       {/each}
-      <p class="note">O mesmo catálogo dos apps. Fica salvo só neste navegador.</p>
+      <p class="note">{@html rich(t9.note)}</p>
     </div>
   {/if}
 </div>
@@ -114,8 +111,7 @@
   .sw { width: 10px; height: 10px; border-radius: 99px; box-shadow: 0 0 0 3px var(--accent-wash); }
   .panel {
     position: absolute; right: 0; top: calc(100% + 8px); width: 260px; max-height: min(70vh, 560px); overflow: auto;
-    padding: 6px; border-radius: 14px; background: var(--glass-bg-strong);
-    backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+    padding: 6px; border-radius: 14px; background: var(--surface-1);
     box-shadow: var(--elev-3), var(--edge-light);
     transform-origin: top right;
     animation: pop var(--spring-bouncy-ms) var(--spring-bouncy);
@@ -134,7 +130,6 @@
   .row[aria-checked='true']::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: var(--accent); }
   .chips { display: inline-flex; }
   .chips span { width: 12px; height: 12px; border-radius: 99px; margin-right: -3px; border: 1px solid var(--color-background); }
-  .kind { margin-left: auto; font-size: 11px; color: var(--ink-3); }
   .note { padding: 8px; font-size: 11.5px; color: var(--ink-3); line-height: 1.4; }
   @media (max-width: 640px) { .nm { display: none; } }
   @media (prefers-reduced-motion: reduce) { .panel { animation: none; } }

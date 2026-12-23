@@ -1,12 +1,20 @@
-<h1 id="doc-title" tabindex="-1">Mirrors and publishing</h1>
+<h1 id="doc-title" tabindex="-1">Federation and publishing</h1>
 <p class="lede">lumi servers federate. Besides two-way replication, a book can have a <strong>mirror</strong>: a read-only copy on another server that receives everything from home and never sends anything back. A mirror can <strong>publish</strong> the book for anonymous reading.</p>
 
 <h2>Federation</h2>
 <ul>
   <li>Each server has an Ed25519 key pair. A federation link binds the same book (same UUID) on two servers: one is <em>home</em>, the other follows.</li>
-  <li>Home creates a single-use invite (7 days); on the other side, only an operator (<code>LUMI_FEDERATION_OPERATORS</code>) can accept it.</li>
+  <li>Home creates a single-use invite (7 days by default, 30 at most); on the other side, only an operator (<code>LUMI_FEDERATION_OPERATORS</code>) can accept it.</li>
   <li>Home enforces a per-link permission ceiling on everything the other server sends. Rejected frames are dropped and audited.</li>
   <li>Only home seeds the text; the follower adopts home's <code>crdt_epoch</code>.</li>
+  <li><strong>Attachments</strong> cited by notes travel along, on replicas and mirrors, checked on arrival and resumed if the network drops. Both servers need this version. It can be turned off per link. A file attached on the follower's side does not go back to home yet.</li>
+</ul>
+
+<h3>Trusted servers</h3>
+<ul>
+  <li>Two admins can declare that their servers trust each other. Each side checks the other's key fingerprint outside lumi, on a call for example.</li>
+  <li>From then on, groups and restricted folders hold across both. Restricted notes only go to servers that understand and respect folder rules.</li>
+  <li>Key changes are signed, and revoking the trust cuts the access. In the panel: Server → Trusted servers.</li>
 </ul>
 
 <h2>Mirrors (read-only)</h2>

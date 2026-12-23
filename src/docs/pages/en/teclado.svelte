@@ -35,6 +35,8 @@
   ['g 1 … g 9', 'go to book n', '⌃⌘1… on the web and the Mac'],
   ['g s', 'sync and activity'],
   ['Space g h', 'Home'],
+  ['Space u', 'switch account', 'web only'],
+  ['Space b', 'book settings', 'web only'],
   ['Space z', 'zen mode'],
   ['Space f f / f g / f b / f t', 'find note / text / book / tag'],
   ['Space n n / n c / n k', 'new note / canvas / board'],
@@ -45,7 +47,7 @@
 ]} />
 
 <h2>Editor</h2>
-<p>The editor is vim (CodeMirror on the web, a native engine on the Mac with registers, macros, <kbd>.</kbd> repeat, text objects and a safe subset of <code>.vimrc</code>). In the terminal, your own <code>$EDITOR</code>. lumi keys inside the editor:</p>
+<p>The editor is vim (CodeMirror on the web, a native engine on the Mac with registers, macros, <kbd>.</kbd> repeat, text objects and a safe subset of <code>.vimrc</code>). The terminal has a vim editor of its own too, and can use your <code>$EDITOR</code>. lumi keys inside the editor:</p>
 <KeyTable rows={[
   ['K', 'link preview'],
   ['g f', 'follow the link'],
@@ -72,6 +74,9 @@
   ['H / L', 'previous / next note', 'web and Mac'],
   ['q', 'close the pane'],
 ]} />
+
+<h3>Reading with focus</h3>
+<p>On the web, <kbd>Space</kbd> <kbd>v</kbd> <kbd>r</kbd> reads the note at your pace, with one stretch lit at a time. <kbd>Space</kbd> pauses, <kbd>j</kbd>/<kbd>k</kbd> move by sentence, <kbd>+</kbd>/<kbd>-</kbd> change the speed and <kbd>Esc</kbd> leaves.</p>
 
 <h2>Deliberate exceptions</h2>
 <ul>

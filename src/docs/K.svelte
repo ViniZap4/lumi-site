@@ -4,7 +4,7 @@
   const parts = $derived(k.split(' '));
 </script>
 
-<span class="k">{#each parts as p, i (i)}{#if p === '/' || p === '·' || p === 'ou'}<span class="sep">{p}</span>{:else}<kbd>{p}</kbd>{/if}{/each}</span>
+<span class="k">{#each parts as p, i (i)}{#if (p === '/' && parts.length > 1) || p === '·' || p === 'ou'}<span class="sep">{p}</span>{:else}<kbd>{p}</kbd>{/if}{/each}</span>
 
 <style>
   .k { display: inline-flex; gap: 3px; align-items: center; flex-wrap: nowrap; white-space: nowrap; }

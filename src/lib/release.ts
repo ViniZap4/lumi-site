@@ -1,8 +1,10 @@
 // The latest release, linked (never hotlinked or mirrored). Update with
-// each release: `gh release view -R ViniZap4/lumi`.
+// each release: `gh release view -R ViniZap4/lumi`. While `tag` is a
+// pre-release, `stable` names the last stable one, linked beside it.
 import type { Locale } from '../i18n/locales.ts';
 
-const tag = 'v0.4.12';
+const tag: string = 'v0.5.0-rc3';
+const stable = 'v0.4.12';
 const base = `https://github.com/ViniZap4/lumi/releases/download/${tag}/`;
 
 export interface Asset {
@@ -16,7 +18,9 @@ export const release = {
   tag,
   version: tag.slice(1),
   /** Publication day (ISO); format with releaseDate(locale). */
-  date: '2026-12-14',
+  date: '2026-12-23',
+  prerelease: tag.includes('-'),
+  stable: { tag: stable, page: `https://github.com/ViniZap4/lumi/releases/tag/${stable}` },
   page: `https://github.com/ViniZap4/lumi/releases/tag/${tag}`,
   sums: 'SHA256SUMS.txt',
   url: (file: string) => base + file,
@@ -38,7 +42,7 @@ export const release = {
   ] as Asset[],
 };
 
-/** "23 de novembro de 2026" · "November 23, 2026" · "23 de noviembre de 2026". */
+/** "23 de dezembro de 2026" · "December 23, 2026" · "23 de diciembre de 2026". */
 export function releaseDate(locale: Locale): string {
   return new Intl.DateTimeFormat(locale === 'es' ? 'es-419' : locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
     new Date(release.date + 'T12:00:00Z'),

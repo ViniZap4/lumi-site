@@ -4,9 +4,10 @@
 <h2>Autenticação</h2>
 <ul>
   <li><code>POST /api/auth/login</code> devolve um token de sessão. REST manda <code>X-Lumi-Token</code> ou <code>Authorization: Bearer</code>.</li>
-  <li>Cadastro aberto só com <code>LUMI_REGISTRATION=open</code>; senão, por convite: <code>GET /api/invites/:token</code> e <code>POST /api/invites/:token/accept</code>.</li>
+  <li>O <a href="/docs/admin">painel</a> decide se o cadastro é aberto ou só por convite: <code>GET /api/invites/:token</code> e <code>POST /api/invites/:token/accept</code>.</li>
   <li>10 senhas erradas bloqueiam a conta; só quem acerta a senha durante o bloqueio recebe <code>423 account_locked</code> com <code>Retry-After</code>.</li>
   <li>Links de aparelho: <code>POST /api/auth/device-links</code> e <code>/redeem</code> (PKCE). <code>POST /api/auth/logout &#123;"scope":"device"&#125;</code> sai do aparelho inteiro.</li>
+  <li>Troca de token para um backend confiável: <code>POST /api/auth/exchange</code> (RFC 8693), desligada por padrão. A sessão é curta, não se renova e não cria tokens nem alcança o admin.</li>
 </ul>
 
 <h2>Livros e notas</h2>
@@ -36,7 +37,9 @@
 <ul>
   <li>Calendário: <code>/api/calendars</code> e o feed público <code>/api/calendars/&lt;lpc_…&gt;.ics</code> (<a href="/docs/datas">Datas</a>).</li>
   <li>Agentes: <code>/api/agent-tokens</code>, <code>/api/ai/confirmations/:id/approve|deny</code> (<a href="/docs/ia">IA</a>).</li>
+  <li>Eventos de um livro para outros sistemas: <a href="/docs/webhooks">webhooks</a> e <code>GET /api/vaults/:vault/events?after=N</code>.</li>
   <li>Ícones de sites: <code>GET /api/favicons/:host</code>, autenticado, com proteção contra SSRF e cache em disco.</li>
   <li>Publicação: <code>GET /api/public/books/:slug</code> e <code>…/notes/:id</code>, anônimos.</li>
   <li>Saúde: <code>/healthz</code>, <code>/readyz</code>. Admin: <code>/admin/v1</code> num listener separado (<a href="/docs/admin">Admin</a>).</li>
+  <li>Vai escrever um cliente ou ligar um backend? O guia é <a href="https://github.com/ViniZap4/lumi/blob/main/docs/INTEGRATION.md" rel="noopener"><code>docs/INTEGRATION.md</code></a>.</li>
 </ul>

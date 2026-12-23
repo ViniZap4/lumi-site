@@ -17,6 +17,14 @@
   <li>No Mac, app e terminal leem as mesmas contas em <code>~/.config/lumi/accounts.yaml</code>, que não guarda segredos. As sessões ficam no Chaves (app) e em <code>tokens.yaml</code> com permissão 0600 (terminal).</li>
 </ul>
 
+<h3>Trocar de conta</h3>
+<ul>
+  <li><strong>Web:</strong> <kbd>Space</kbd> <kbd>u</kbd>, ou o nome da conta na barra do topo. A lista vem agrupada por servidor, com o cursor na conta que você usava antes: <kbd>Enter</kbd> troca, e <kbd>x</kbd> pergunta antes de sair da conta.</li>
+  <li><strong>Terminal:</strong> <kbd>g</kbd> <kbd>a</kbd> abre contas e servidores.</li>
+  <li>Trocar não encerra a outra sessão. O Início continua mostrando os livros de todas as contas.</li>
+  <li>Se quem hospeda <a href="/docs/servidor">fixou o endereço do servidor</a>, a web não pede nenhum endereço e só aceita contas daquele servidor.</li>
+</ul>
+
 <h3>Link de aparelho (app ⇄ terminal)</h3>
 <ol>
   <li>Quem pede gera um segredo só em memória e deixa um pedido em <code>~/.config/lumi/link/</code>.</li>
@@ -33,6 +41,15 @@
   <li>Renomear um livro ligado renomeia para todo mundo (precisa da permissão <code>vault.manage</code>).</li>
   <li><kbd>g</kbd> <kbd>b</kbd> abre o nível de livros (contas → livros); <kbd>[</kbd> e <kbd>]</kbd> passam de um livro ao outro; <kbd>g</kbd> <kbd>1</kbd>…<kbd>9</kbd> vão direto.</li>
 </ul>
+
+<h3>Enviar uma pasta para um servidor</h3>
+<pre>lumi books link ~/notas --server https://seu-servidor.example --create --dry-run
+lumi books link ~/notas --server https://seu-servidor.example --create
+lumi books link ~/notas --server https://seu-servidor.example --into equipe</pre>
+<p><code>--create</code> cria um livro no servidor; <code>--into</code> junta a pasta a um que já existe. O terminal mostra o que sai do aparelho e pergunta cada conflito antes de enviar. Se parar no meio, <code>--resume</code> continua.</p>
+
+<h3>Configurações do livro</h3>
+<p>Na web, <kbd>Space</kbd> <kbd>b</kbd> abre as configurações do livro; aparelho, contas e livros ficam na mesma tela, com uma busca.</p>
 
 <h2>Status de sincronização</h2>
 <p>Cada livro mostra um único sinal. Quando está tudo bem, não há texto nenhum.</p>

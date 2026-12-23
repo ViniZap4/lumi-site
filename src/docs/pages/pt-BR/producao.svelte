@@ -21,6 +21,7 @@
     <tr><td><code>web</code> + <code>ts-web</code></td><td class="wrap">nginx com a web, construída apontando para o host https da API</td></tr>
     <tr><td><code>admin</code> + <code>ts-admin</code></td><td class="wrap">painel de admin (SvelteKit) falando com a API de admin</td></tr>
     <tr><td><code>backup</code></td><td class="wrap">sob demanda (perfil <code>ops</code>)</td></tr>
+    <tr><td><code>vigia</code></td><td class="wrap">confere se cada serviço continua na rede do seu sidecar e o religa se precisar, por exemplo depois que a máquina reinicia</td></tr>
   </tbody>
 </table></div>
 <p>Servidor, web e painel rodam com sistema de arquivos só de leitura, <code>cap_drop: ALL</code> e <code>no-new-privileges</code>.</p>
@@ -43,11 +44,14 @@ curl https://&lt;api&gt;/readyz       <span class="c"># também testa o banco</s
 <h2>Backups</h2>
 <pre>docker compose -f deploy/compose.prod.yaml run --rm backup</pre>
 <p>Grava um <code>pg_dump -Fc</code> do banco e um <code>tar.gz</code> dos livros em <code>/backups</code>, mantendo os 7 mais novos de cada. Os livros entram porque o markdown no disco é a fonte da verdade.</p>
+<div class="callout warning"><span class="t">Guarde a chave à parte</span>Um backup completo tem três partes: o banco, os livros e a <code>LUMI_SECRET_KEY</code>. O comando acima não copia a chave. Sem ela, os segredos dos provedores e o segundo fator não abrem depois de restaurar. Guarde-a em outro lugar, nunca junto do dump.</div>
+
 <h3>Restaurar</h3>
-<pre>docker compose -f deploy/compose.prod.yaml stop server
+<pre>docker compose -f deploy/compose.prod.yaml stop vigia server
 docker compose -f deploy/compose.prod.yaml --profile ops run --rm --entrypoint sh backup -c \
   'pg_restore -h postgres -U lumi -d lumi --clean --if-exists /backups/db-&lt;data&gt;.dump'
 docker run --rm -v lumi-prod_vaults:/vaults -v lumi-prod_backups:/backups:ro alpine \
   sh -c 'tar -C /vaults -xzf /backups/vaults-&lt;data&gt;.tar.gz'
 <span class="c"># depois suba de novo</span></pre>
 <p>Migrações nunca são revertidas sozinhas. Para conferir: <code>lumi-server migrate status</code>.</p>
+<p>Ensaie a restauração de tempos em tempos. Antes de atualizar, faça um backup: para voltar uma versão, é ele que você restaura.</p>

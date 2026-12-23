@@ -10,6 +10,7 @@ import type { Plugin } from 'vite';
 import type { OutputAsset, OutputBundle } from 'rollup';
 import { LOCALES, localePath, type Locale } from '../src/i18n/locales.ts';
 import { headFor, BASE, type Head } from '../src/i18n/seo.ts';
+import { release } from '../src/lib/release.ts';
 import { slugs } from '../src/docs/registry.ts';
 import ptBR from '../src/i18n/catalogs/pt-BR.ts';
 import en from '../src/i18n/catalogs/en.ts';
@@ -17,7 +18,7 @@ import es from '../src/i18n/catalogs/es.ts';
 import type { Messages } from '../src/i18n/types.ts';
 
 const catalogs: Record<Locale, Messages> = { 'pt-BR': ptBR, en, es };
-const LASTMOD = '2026-12-17';
+const LASTMOD = release.date;
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -42,6 +43,7 @@ function render(tpl: string, h: Head, m: Messages, preloads: string[]): string {
   html = setAttr(html, 'meta name="twitter:description"', 'content', h.ogDesc);
   html = setAttr(html, 'link rel="canonical"', 'href', h.url);
   for (const [lang, url] of h.alternates) html = setAttr(html, `link rel="alternate" hreflang="${lang}"`, 'href', url);
+  html = html.replace(/"softwareVersion": "[^"]*"/, `"softwareVersion": "${release.version}"`);
   html = html.replace(/"inLanguage": "[^"]*"/, `"inLanguage": "${h.lang}"`);
   html = html.replace(/("@type": "SoftwareApplication",\s*"name": "lumi",\s*"description": ")[^"]*(")/, `$1${h.jsonLdDesc.replace(/"/g, '\\"')}$2`);
   html = html.replace(/(<p id="noscript"[^>]*>)[^<]*/, `$1${esc(m.meta.noscript)} `);

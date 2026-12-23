@@ -17,6 +17,14 @@
   <li>En la Mac, la app y la terminal leen las mismas cuentas en <code>~/.config/lumi/accounts.yaml</code>, que no guarda secretos. Las sesiones quedan en el Llavero (app) y en <code>tokens.yaml</code> con permisos 0600 (terminal).</li>
 </ul>
 
+<h3>Cambiar de cuenta</h3>
+<ul>
+  <li><strong>Web:</strong> <kbd>Space</kbd> <kbd>u</kbd>, o el nombre de la cuenta en la barra superior. La lista viene agrupada por servidor, con el cursor en la cuenta que usabas antes: <kbd>Enter</kbd> cambia, y <kbd>x</kbd> pregunta antes de cerrar la sesión.</li>
+  <li><strong>Terminal:</strong> <kbd>g</kbd> <kbd>a</kbd> abre cuentas y servidores.</li>
+  <li>Cambiar no cierra la otra sesión. Home (el inicio) sigue mostrando los libros de todas las cuentas.</li>
+  <li>Si quien aloja <a href="/es/docs/servidor">fijó la dirección del servidor</a>, la web no pide ninguna dirección y solo acepta cuentas de ese servidor.</li>
+</ul>
+
 <h3>Enlace de dispositivo (app ⇄ terminal)</h3>
 <ol>
   <li>Quien lo pide genera un secreto solo en memoria y deja una solicitud en <code>~/.config/lumi/link/</code>.</li>
@@ -33,6 +41,15 @@
   <li>Renombrar un libro vinculado lo renombra para todos (necesita el permiso <code>vault.manage</code>).</li>
   <li><kbd>g</kbd> <kbd>b</kbd> abre el nivel de libros (cuentas → libros); <kbd>[</kbd> y <kbd>]</kbd> pasan de un libro a otro; <kbd>g</kbd> <kbd>1</kbd>…<kbd>9</kbd> van directo.</li>
 </ul>
+
+<h3>Subir una carpeta a un servidor</h3>
+<pre>lumi books link ~/notas --server https://tu-servidor.example --create --dry-run
+lumi books link ~/notas --server https://tu-servidor.example --create
+lumi books link ~/notas --server https://tu-servidor.example --into equipo</pre>
+<p><code>--create</code> crea un libro en el servidor; <code>--into</code> fusiona la carpeta con uno que ya existe. La terminal muestra qué sale del equipo y pregunta por cada conflicto antes de enviar. Si se detiene a la mitad, <code>--resume</code> continúa.</p>
+
+<h3>Configuración del libro</h3>
+<p>En la web, <kbd>Space</kbd> <kbd>b</kbd> abre la configuración del libro; el equipo, las cuentas y los libros están en la misma pantalla, con un buscador.</p>
 
 <h2>Estado de sincronización</h2>
 <p>Cada libro muestra una sola señal. Cuando todo está bien, no hay ningún texto.</p>

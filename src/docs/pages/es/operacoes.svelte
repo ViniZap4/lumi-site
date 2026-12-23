@@ -12,7 +12,7 @@
 
 <h2>El registro</h2>
 <ul>
-  <li><code>ops/registry.json</code> en <code>lumi-spec</code>, versión 1.6.0: <strong>64 operaciones</strong>, 52 de escritura y 12 de lectura.</li>
+  <li><code>ops/registry.json</code> en <code>lumi-spec</code>: <strong>92 operaciones</strong>, 76 de escritura y 16 de lectura.</li>
   <li>Cada una declara permisos, si es destructiva, si es idempotente, el alcance (nota, varias, libro) y los argumentos en JSON Schema.</li>
   <li>De ahí se generan las herramientas MCP, los verbos de la CLI, los comandos de la paleta y los tipos de TypeScript y Swift.</li>
   <li>Familias: lectura, fechas, notas, enlaces, tareas, tarjetas, columnas, tableros, proyectos y sprints, canvas, esquema (mapa mental) y plantillas.</li>

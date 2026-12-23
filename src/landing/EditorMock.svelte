@@ -217,9 +217,9 @@
   .caret.on { opacity: 1; }
   .caret::before { content: ''; position: absolute; left: -2px; top: -3px; width: 6px; height: 6px; border-radius: 99px; background: var(--peer); }
   .tag {
-    position: absolute; left: -1px; top: calc(100% + 2px); padding: 1px 6px; border-radius: 5px;
+    position: absolute; left: 0; bottom: calc(100% - 2px); padding: 1px 6px; border-radius: 5px 5px 5px 0;
     background: var(--peer); color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap;
-    transform-origin: top left; transform: scale(0.55); opacity: 0;
+    transform-origin: bottom left; transform: scale(0.55); opacity: 0;
     transition: transform var(--spring-glide-ms) var(--spring-glide), opacity var(--dur-exit) var(--ease);
   }
   .tag.show { transform: scale(1); opacity: 1; transition: transform var(--spring-glide-ms) var(--spring-glide), opacity var(--dur-fade) var(--ease); }
