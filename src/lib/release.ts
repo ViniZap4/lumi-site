@@ -3,7 +3,7 @@
 // pre-release, `stable` names the last stable one, linked beside it.
 import type { Locale } from '../i18n/locales.ts';
 
-const tag: string = 'v0.5.0-rc3';
+const tag: string = 'v0.5.0-rc4';
 const stable = 'v0.4.12';
 const base = `https://github.com/ViniZap4/lumi/releases/download/${tag}/`;
 
